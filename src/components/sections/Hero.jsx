@@ -49,7 +49,7 @@ const Hero = () => {
           </p>
           <div className="bar">
             <span
-              key={`${current}-${isPlaying}`}
+              key={current}
               className={isPlaying ? 'fill' : 'fill paused'}
               style={{ animationDuration: `${DELAY}ms` }}
             />
