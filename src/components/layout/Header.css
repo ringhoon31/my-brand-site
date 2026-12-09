@@ -43,3 +43,45 @@
     opacity: 1;
     font-weight: 700;
 }
+
+/* ===== Leica Gallery Desktop Header ===== */
+
+@media (min-width: 1025px) {
+
+    .header {
+        color: #fff;
+        background: rgba(0, 0, 0, 0.92);
+    }
+
+    /* 네비게이션 메뉴 */
+    .header .gnb a {
+        color: #fff;
+        font-size: 15px;
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+
+    .header .gnb a:hover {
+        color: #e30613;
+    }
+
+    /* 언어 선택 */
+    .header .lang button {
+        color: #fff;
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    .header .lang button.active {
+        opacity: 1;
+        font-weight: 600;
+    }
+
+    .header .lang button:not(.active) {
+        opacity: 0.55;
+    }
+
+    .header .lang button:hover {
+        opacity: 1;
+    }
+}
