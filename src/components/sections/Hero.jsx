@@ -1,7 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import './Hero.css'
-const images = ['/images/hero-1.jpg', '/images/hero-2.jpg', '/images/sustain-1.jpg']
+const images = [
+  '/images/leica/hero-exhibition-01.webp',
+  '/images/leica/hero-exhibition-02.webp',
+  '/images/leica/hero-exhibition-03.webp'
+]
 const DELAY = 5000
 
 const Hero = () => {
@@ -59,8 +63,8 @@ const Hero = () => {
               onClick={() => setIsPlaying(!isPlaying)}
               aria-label={isPlaying ? t('common.pause') : t('common.play')}
             >{isPlaying ? '❚❚' : '▶'}</button>
-            <button type='button' onClick={goPrev} aria-level={t('common.prev')}> ‹ </button>
-            <button type='button' onClick={goNext} aria-level={t('common.next')}> › </button>
+            <button type='button' onClick={goPrev} aria-label={t('common.prev')}> ‹ </button>
+            <button type='button' onClick={goNext} aria-label={t('common.next')}> › </button>
           </div>
           <div className="scroll">SCROLL ↓</div>
         </div>
