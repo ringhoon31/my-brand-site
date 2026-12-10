@@ -3,9 +3,11 @@
   padding: 0;
   box-sizing: border-box;
 }
+
 body {
   background-color: #c0c0c0;
 }
+
 ul {
   list-style: none;
 }
@@ -30,13 +32,32 @@ button {
   --header-inner: 1600px;
   --point: #1e6bff;
   --gray-bg: #f3f3f3;
+
+  /* 공통 폰트 */
+  --font-serif: 'Noto Serif KR', serif;
+  --font-sans: 'Noto Sans KR', sans-serif;
 }
 
 body {
-  font-family: 'Noto Sans KR', sans-serif;
+  font-family: var(--font-sans);
   color: #111;
   line-height: 1.5;
   width: 100%;
+}
+
+/* 모든 제목은 명조체 */
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+}
+
+/* 설명문과 UI는 고딕체 */
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-sans);
 }
 
 /* 2) 공통 */

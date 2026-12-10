@@ -19,24 +19,15 @@
 }
 
 .section-title__heading {
-  max-width: 860px;
-  font-family: 'Noto Serif KR', Georgia, serif;
-  font-size: 44px;
-  font-weight: 600;
-  line-height: 1.45;
-  letter-spacing: -0.025em;
-  white-space: pre-line;
+  font-family: var(--font-serif);
 }
+
 
 .section-title__description {
-  max-width: 750px;
-  margin-top: 20px;
-  color: #666;
-  font-size: 16px;
-  line-height: 1.85;
+  font-family: var(--font-sans);
 }
 
-.section-title__description p + p {
+.section-title__description p+p {
   margin-top: 5px;
 }
 
@@ -89,11 +80,19 @@
 }
 
 @media (max-width: 767px) {
-  .section-title__heading { font-size: 30px; }
-  .section-title__description { font-size: 15px; }
+  .section-title__heading {
+    font-size: 30px;
+  }
+
+  .section-title__description {
+    font-size: 15px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .section-title__link,
-  .section-title__link::before { transition: none; }
+  .section-title__link::before {
+    transition: none;
+  }
 }
