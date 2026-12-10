@@ -47,32 +47,32 @@
     ]
   },
   "about": {
-    "title": "A standard in manufacturing and technology since 1998",
-    "button": "Our History →",
+    "title": "A vivid culture of images\nsince 1976",
+    "button": "Explore exhibitions →",
     "desc": [
-      "Starting with automotive parts machining, HANGYEOL has grown into materials, mobility, energy and digital businesses.",
-      "No matter how much we grow, our first principle stays the same: the promised quality, on the promised date."
+      "Leica Gallery introduces the many perspectives and stories conveyed through photography.",
+      "Exhibitions and programs bring people together through images and shared experiences."
     ],
     "stats": [
       {
-        "num": 28,
-        "unit": "yrs",
-        "label": "In business"
-      },
-      {
-        "num": 1200,
+        "num": 1976,
         "unit": "",
-        "label": "Employees"
+        "label": "The beginning of a photographic culture"
       },
       {
-        "num": 14,
-        "unit": "",
-        "label": "Countries"
+        "num": 26,
+        "unit": "cities",
+        "label": "Gallery network"
       },
       {
-        "num": 340,
-        "unit": "B KRW",
-        "label": "Annual revenue"
+        "num": 150,
+        "unit": "exhibitions",
+        "label": "Art and encounters"
+      },
+      {
+        "num": 365,
+        "unit": "days",
+        "label": "Moments with photography"
       }
     ]
   },

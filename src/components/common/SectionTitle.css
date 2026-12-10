@@ -1,0 +1,99 @@
+/* Shared editorial section heading for Leica Gallery */
+.section-title__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #454545;
+}
+
+.section-title__eyebrow::before {
+  content: '';
+  width: 3px;
+  height: 18px;
+  flex: none;
+  background: #e30613;
+}
+
+.section-title__heading {
+  max-width: 860px;
+  font-family: 'Noto Serif KR', Georgia, serif;
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+  white-space: pre-line;
+}
+
+.section-title__description {
+  max-width: 750px;
+  margin-top: 20px;
+  color: #666;
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.section-title__description p + p {
+  margin-top: 5px;
+}
+
+/* Adapted from branch 1's circular-fill hover, scoped to this component */
+.section-title__link {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24px;
+  padding: 11px 24px;
+  border: 1px solid #333;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  color: #111;
+  transition: color 0.3s;
+}
+
+.section-title__link::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 220%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #111;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.45s ease;
+}
+
+.section-title__link:hover,
+.section-title__link:focus-visible {
+  color: #fff;
+}
+
+.section-title__link:hover::before,
+.section-title__link:focus-visible::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.section-title__link:focus-visible {
+  outline: 2px solid #e30613;
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .section-title__heading { font-size: 30px; }
+  .section-title__description { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-title__link,
+  .section-title__link::before { transition: none; }
+}
