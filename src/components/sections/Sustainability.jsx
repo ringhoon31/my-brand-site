@@ -2,7 +2,7 @@ import React from 'react'
 
 const Sustainability = () => {
   return (
-    <div>Sustainability</div>
+    <section className='section'>Sustainability</section>
   )
 }
 

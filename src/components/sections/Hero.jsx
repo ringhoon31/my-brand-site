@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import './Hero.css'
-const images = ['/images/hero-1.jpg', '/images/hero-2.jpg', '/images/sustain-1.jpg']
+const images = ['/images/hero-1.jpg', '/images/hero-2.jpg', '/images/sustain-2.jpg']
 const DELAY = 5000
 
 const Hero = () => {
@@ -44,21 +44,21 @@ const Hero = () => {
         </div>
         <div className="controls">
           <p className="count">
-            <strong>{String(current + 1).padStart(2, 0)}</strong> /
-            <span>{String(slides.length).padStart(2, 0)}</span>
+            <strong>{String(current+1).padStart(2,0)}</strong> / 
+            <span>{String(slides.length).padStart(2,0)}</span>
           </p>
           <div className="bar">
-            <span
-              key={current}
-              className={isPlaying ? 'fill' : 'fill paused'}
-              style={{ animationDuration: `${DELAY}ms` }}
+            <span 
+            key={current}
+            className={isPlaying ? 'fill': 'fill paused'}
+            style={{animationDuration:`${DELAY}ms`}}
             />
           </div>
           <div className="buttons">
-            <button type='button'
-              onClick={() => setIsPlaying(!isPlaying)}
-              aria-label={isPlaying ? t('common.pause') : t('common.play')}
-            >{isPlaying ? '❚❚' : '▶'}</button>
+            <button type='button' 
+            onClick={()=>setIsPlaying(!isPlaying)}
+            aria-label={isPlaying ? t('common.pause'):t('common.play')}
+            >{isPlaying? '❚❚' : '▶' }</button>
             <button type='button' onClick={goPrev} aria-level={t('common.prev')}> ‹ </button>
             <button type='button' onClick={goNext} aria-level={t('common.next')}> › </button>
           </div>

@@ -18,6 +18,7 @@
     width: 9px;
     height: 22px;
     background: #fff;
+    transition:  background-color .6s ease-in-out;
 }
 
 .logo .mark span+span {

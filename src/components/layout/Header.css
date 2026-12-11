@@ -5,6 +5,21 @@
     width: 100%;
     z-index: 10;
     background: transparent;
+    border-bottom: 1px solid transparent;
+    color: #fff;
+    animation: headerDown .8s ease-in-out;
+    transition: background-color 0.6s ease-in-out, color 0.6s ease-in-out, border-color 0.6s ease-in-out;
+}
+
+@keyframes headerDown {
+    from {
+        transform: translateY(-100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+
 }
 
 .header .inner {
@@ -13,12 +28,30 @@
     justify-content: space-between;
     align-items: center;
     height: 110px;
+    transition: height .6s ease-in-out, padding .6s ease-in-out;
+}
 
+.header .inner:after {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    /* background-color: #fff; */
+    transition: opacity .6s ease-in-out;
 }
 
 .gnb {
     display: flex;
     gap: 48px
+}
+
+.header .logo {
+    transform-origin: left center;
+    transition: color .6s ease-in-out, transform .6s ease-in-out;
 }
 
 .header .lang {
@@ -42,4 +75,24 @@
 .header .lang button.active {
     opacity: 1;
     font-weight: 700;
+}
+
+.header.scrolled {
+    background-color: #fff;
+    border-bottom-color: #dcdcdc;
+    color: #1a1a1a
+}
+
+.header.scrolled .logo {
+    color: #1a1a1a;
+    transform: scale(.85);
+}
+
+.header.scrolled .logo .mark span:first-child {
+    background-color: #1a1a1a;
+}
+
+.header.scrolled .inner {
+    height: 70px;
+    padding: 0 80px;
 }

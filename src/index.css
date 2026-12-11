@@ -5,7 +5,7 @@
 }
 
 body {
-  background-color: #c0c0c0;
+  background-color: #fff;
 }
 
 ul {
@@ -47,6 +47,7 @@ body {
   max-width: var(--inner);
   margin: 0 auto;
   padding: 0 20px;
+  position: relative;
   height: 100%;
 }
 
@@ -57,6 +58,7 @@ body {
 .section.gray {
   background: var(--gray-bg);
 }
+
 
 .header .gnb,
 main,
@@ -74,6 +76,7 @@ html.lang-fade .footer {
   font-size: 18px;
 }
 
+/* in-view */
 .reveal {
   opacity: 0;
   transform: translateY(20px);
@@ -84,6 +87,7 @@ html.lang-fade .footer {
 .in-view .reveal {
   opacity: 1;
   transform: translateY(0);
+
 }
 
 /* 섹션 제목 (SectionTitle 컴포넌트) */
@@ -92,19 +96,39 @@ html.lang-fade .footer {
   justify-content: space-between;
   align-items: flex-end;
   margin-bottom: 60px;
+  position: relative;
 }
 
 .section-title .eyebrow {
+  position: relative;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 3px;
   color: #555;
 }
 
-.section-title h2 {
-  font-size: 48px;
+.section-title .eyebrow::after {
+  display: block;
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 26px;
+  background-color: var(--point);
+  left: -30px;
+  top: 0;
 }
 
+.section-title h2 {
+  font-size: 48px;
+  margin: 17px 0 50px;
+}
+
+.section-title h2 span {
+  display: block;
+
+}
+
+/* btn */
 .btn {
   position: relative;
   isolation: isolate;
@@ -152,8 +176,22 @@ html.lang-fade .footer {
 .btn.white::before {
   background: #fff;
 }
-
 .btn.white:hover {
   color: #111;
   border-color: #fff;
+}
+.btn.sm {
+  border: none;
+  font-size: 16px;
+  border-bottom: 1px solid #111;
+  border-radius: 0;
+  padding: 5px 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.btn.sm:hover {
+  color: inherit;
+}
+.btn.sm::before {
+  display: none;
 }

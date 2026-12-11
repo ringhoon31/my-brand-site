@@ -2,7 +2,7 @@ import React from 'react'
 
 const Recruit = () => {
   return (
-    <div>Recruit</div>
+    <section className='section'>Recruit</section>
   )
 }
 

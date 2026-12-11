@@ -40,7 +40,7 @@ const About = () => {
 
   const desc = t('about.desc', { returnObjects: true })
   const stats = t('about.stats', { returnObjects: true })
-
+  const title = t('about.title', { returnObjects: true })
   const [statsRef, inView] = useInView(0.5)
   return (
     <section className='section about' id='about'>
@@ -49,7 +49,7 @@ const About = () => {
           <div>
             <SectionTitle
               eyebrow="ABOUT US"
-              title={t('about.title')}
+              title={title}
               linkText={t('about.button')}
             />
           </div>
@@ -63,8 +63,8 @@ const About = () => {
           {stats.map((item, index) => (
             <li key={item.label} className='reveal' style={{ '--delay': `${index * GAP}ms` }}>
               <CountUp end={item.num} start={inView} delay={index * GAP} />
-              <span>{item.unit}</span>
-              <span>{item.label}</span>
+              <span className='unit'>{item.unit}</span>
+              <div className='label'>{item.label}</div>
             </li>
           ))}
         </ul>

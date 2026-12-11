@@ -1,10 +1,12 @@
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import Logo from '../common/Logo'
 import { useTranslation } from 'react-i18next'
 import './Header.css'
 const menuIds = ['about', 'business', 'sustain', 'projects', 'contact', 'news']
 
 const Header = () => {
+    const [isScrolled, setIsScrolled] = useState(false)
+    const headerRef = useRef(null)
 
     const { t, i18n } = useTranslation()
     const menus = t('header.menus', {
@@ -25,8 +27,28 @@ const Header = () => {
         }, 250)
     }
 
+    useEffect(() => {
+        const headerH = headerRef.current.offsetHeight
+
+        // console.log(headerH);
+        const onScroll = () => {
+            const hero = document.querySelector('.hero')
+            const heroBottom = hero ? hero.offsetHeight - headerH : 0
+
+            setIsScrolled(window.scrollY > heroBottom)
+        }
+
+        onScroll()
+        window.addEventListener('scroll',onScroll)
+
+        return ()=> window.removeEventListener('scroll',onScroll)
+
+    }, [])
+
     return (
-        <header className='header'>
+        <header  
+        className={isScrolled? 'header scrolled':'header'}
+        ref={headerRef}>
             <div className="inner">
                 <h1>
                     <Logo />

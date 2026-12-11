@@ -1,12 +1,18 @@
 import React from 'react'
+import Button from './Button'
+const SectionTitle = ({ eyebrow, title, linkText, linkClass }) => {
+  const lines = Array.isArray(title) ? title : [title]
 
-const SectionTitle = ({eyebrow, title, linkText}) => {
   return (
     <div className='section-title'>
       <div>
         <p className="eyebrow">{eyebrow}</p>
-        <h2>{title}</h2>
-        {linkText && <a href='#' className='btn'>{linkText}</a>}
+        <h2>
+          {lines.map((line, i) => (
+            <span key={i}>{line}</span>
+          ))}
+        </h2>
+        {linkText && <Button children={linkText} className={linkClass} />}
       </div>
     </div>
   )
