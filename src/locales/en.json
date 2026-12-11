@@ -8,11 +8,11 @@
   "header": {
     "menus": [
       "About",
-      "Business",
+      "Exhibitions",
       "Sustainability",
-      "Projects",
+      "Programs",
       "Contact",
-      "Newsroom"
+      "Gallery News"
     ]
   },
   "hero": {
@@ -77,28 +77,28 @@
     ]
   },
   "business": {
-    "title": "Our Business",
-    "link": "View key projects",
+    "title": "Gallery Exhibitions",
+    "link": "View All Exhibitions",
     "items": [
       {
-        "name": "Materials",
-        "desc": "We compound our own rubber and plastic materials to set the base quality of every part."
+        "name": "Exhibition News",
+        "desc": "Discover new exhibitions and photographic perspectives."
       },
       {
-        "name": "Components",
-        "desc": "We supply automotive sealing and anti-vibration parts to carmakers at home and abroad."
+        "name": "50 Years of Galleries",
+        "desc": "Reflect on a journey of photographic art since 1976."
       },
       {
-        "name": "General Trading",
-        "desc": "Our network across 14 countries reliably connects raw materials and finished goods."
+        "name": "Gallery Spaces",
+        "desc": "Explore places where photography meets people and cities."
       },
       {
-        "name": "Sports Fashion",
-        "desc": "We work with global brands on footwear and apparel, from planning to production."
+        "name": "Collections",
+        "desc": "Discover photographs that capture diverse voices and stories."
       },
       {
-        "name": "Chemical",
-        "desc": "We prepare for the next industry with eco-friendly materials and fine chemicals."
+        "name": "Gallery Events",
+        "desc": "Stay connected with conversations and moments around photography."
       }
     ]
   },

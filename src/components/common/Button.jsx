@@ -1,9 +1,7 @@
 import React from 'react'
 
-const Button = () => {
-  return (
-    <div>Button</div>
-  )
+const Button = ({ href = '#', className = '', children }) => {
+  return <a href={href} className={`btn ${className}`}>{children}</a>
 }
 
 export default Button
