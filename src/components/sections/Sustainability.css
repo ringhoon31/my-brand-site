@@ -1,0 +1,179 @@
+/* 1-study 슬라이더를 라이카 테마에 맞게 수정 */
+.sustain {
+    overflow-x: hidden;
+    background: #f4f4f4;
+}
+
+.sustain .section-title {
+    margin-bottom: 40px;
+}
+
+.sustain .slider {
+    position: relative;
+    height: 510px;
+}
+
+.sustain .slider li {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 600px;
+    margin-left: -300px;
+    transition: transform .6s, opacity .6s;
+}
+
+.sustain .slider li.active {
+    z-index: 1;
+}
+
+.sustain .slider li img {
+    width: 100%;
+    height: 368px;
+    object-fit: cover;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
+}
+
+.sustain .slider li .label {
+    position: absolute;
+    top: 0;
+    right: -40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 190px;
+    height: 130px;
+    padding: 20px;
+    background: #151515;
+    border-top: 3px solid #e30613;
+    color: #fff;
+    font: 500 22px var(--font-serif);
+    text-align: center;
+    opacity: 0;
+    transition: opacity .4s;
+}
+
+.sustain .slider li .label .arrow {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    font: 400 16px var(--font-sans);
+}
+
+.sustain .slider li.active .label {
+    opacity: 1;
+    transition-delay: .3s;
+}
+
+.sustain .slider .nav {
+    position: absolute;
+    z-index: 2;
+    top: 232px;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: none;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .15);
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.sustain .slider .nav.prev {
+    left: calc(50% - 380px);
+}
+
+.sustain .slider .nav.next {
+    right: calc(50% - 380px);
+}
+
+.sustain .pagenation {
+    position: absolute;
+    top: 410px;
+    right: calc(50% - 300px);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.sustain .pagenation .dot {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: #666;
+    cursor: pointer;
+}
+
+.sustain .pagenation .dot.active {
+    background: #e30613;
+}
+
+.sustain .pagenation .dot.active::after {
+    content: '';
+    position: absolute;
+    inset: -11px;
+    border: 2px solid #e30613;
+    border-radius: 50%;
+}
+
+.sustain .pagenation .pause {
+    border: none;
+    background: transparent;
+    color: #555;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+@media (max-width: 767px) {
+    .sustain .slider {
+        height: 430px;
+    }
+
+    .sustain .slider li {
+        width: 86vw;
+        margin-left: -43vw;
+    }
+
+    .sustain .slider li img {
+        height: 300px;
+    }
+
+    .sustain .slider li .label {
+        width: 125px;
+        height: 125px;
+        right: 0;
+        font-size: 16px;
+    }
+
+    .sustain .slider .nav {
+        width: 40px;
+        height: 40px;
+        top: 260px;
+        font-size: 16px;
+    }
+
+    .sustain .slider .nav.prev {
+        left: 3%;
+    }
+
+    .sustain .slider .nav.next {
+        right: 3%;
+    }
+
+    .sustain .pagenation {
+        top: 352px;
+        right: 50%;
+        transform: translateX(50%);
+    }
+}
+
+/* 슬라이드 제목 줄바꿈 정리 */
+.sustain .slider li .label strong {
+    padding: 15px 12px 0;
+    text-align: center;
+    font-size: 17px;
+    line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
