@@ -54,9 +54,17 @@ const Header = () => {
             ))}
           </ul>
         </nav>
+
         <div className="lang">
-          <button type="button" className={i18n.language === 'ko' ? 'active' : ''} onClick={() => changeLang('ko')}>KOR</button>
-          <button type="button" className={i18n.language === 'en' ? 'active' : ''} onClick={() => changeLang('en')}>ENG</button>
+          <select
+            value={i18n.language}
+            onChange={(e) => changeLang(e.target.value)}
+            aria-label="언어 선택"
+          >
+            <option value="ko">KOR</option>
+            <option value="en">ENG</option>
+            <option value="ja">JPN</option>
+          </select>
         </div>
       </div>
     </header>

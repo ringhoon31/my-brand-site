@@ -18,7 +18,10 @@
   transition: height .4s ease;
 }
 
-.gnb { display: flex; gap: 48px; }
+.gnb {
+  display: flex;
+  gap: 48px;
+}
 
 .header .gnb a {
   position: relative;
@@ -44,21 +47,92 @@
 
 .header .gnb a:hover::after,
 .header .gnb a:focus-visible::after,
-.header .gnb a.active::after { transform: scaleX(1); }
-.header .gnb a.active { color: #e30613; }
+.header .gnb a.active::after {
+  transform: scaleX(1);
+}
+
+.header .gnb a.active {
+  color: #e30613;
+}
 
 /* 스크롤 시 헤더 높이만 축소: 검은색과 로고는 그대로 */
-.header.scrolled { background: rgba(0, 0, 0, .97); }
-.header.scrolled .inner { height: 78px; }
-
-.header .lang { display: flex; align-items: center; gap: 8px; }
-.header .lang button {
-  border: none;
-  background: none;
-  color: #fff;
-  font-size: 12px;
-  opacity: .55;
-  transition: opacity .3s;
+.header.scrolled {
+  background: rgba(0, 0, 0, .97);
 }
-.header .lang button:hover { opacity: .8; }
-.header .lang button.active { opacity: 1; font-weight: 600; }
+
+.header.scrolled .inner {
+  height: 78px;
+}
+
+
+
+
+
+/* 언어 선택 드롭다운 */
+
+/* ===== 언어 선택 드롭다운 ===== */
+
+.header .lang {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* 둥근 검정색 선택창 */
+.header .lang select {
+  appearance: none;
+
+  width: 110px;
+  height: 38px;
+  padding: 0 36px 0 15px;
+
+  border: 1px solid #555;
+  border-radius: 30px;
+  background: #111;
+  color: #fff;
+
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+
+  cursor: pointer;
+  outline: none;
+  transition: border-color .3s;
+}
+
+/* 오른쪽 아래 화살표 */
+.header .lang::after {
+  content: "";
+  position: absolute;
+
+  right: 16px;
+  top: 50%;
+
+  width: 7px;
+  height: 7px;
+
+  border-right: 1.5px solid #fff;
+  border-bottom: 1.5px solid #fff;
+
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+
+/* 호버 및 클릭 시 회색 테두리 한 줄 */
+.header .lang select:hover,
+.header .lang select:focus,
+.header .lang select:focus-visible {
+  border: 1px solid #999;
+  outline: none;
+  box-shadow: none;
+}
+
+
+/* 펼쳐진 목록의 기본 색상 */
+.header .lang option {
+  background: #303030;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
