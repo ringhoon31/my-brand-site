@@ -42,7 +42,7 @@
   },
   "projects": {
     "title": "Key Projects",
-    "link": "View key projects",
+    "link": "View key projects→",
     "button": "Learn more →",
     "items": [
       { "name": "North America Plant 2", "meta": "Overseas · 2026", "title": "Faster, closer to our customers", "desc": "Our second production base for the North American market. Local production cut lead times in half." },
