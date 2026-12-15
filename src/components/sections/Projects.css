@@ -1,0 +1,152 @@
+/* ===== PROGRAMS (기존 Projects 컴포넌트 재사용) ===== */
+.projects {
+    background: #f4f4f4;
+}
+
+.projects .section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 55px;
+}
+
+.projects .section-title__link {
+    display: inline-block;
+    flex-shrink: 0;
+    margin: 0 0 7px;
+    padding: 8px 0;
+    border-bottom: 1px solid #222;
+    font: 500 14px var(--font-sans);
+}
+
+.projects .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0;
+}
+
+.projects .row+.row {
+    margin-top: 80px;
+}
+
+.projects .row.reverse .photo {
+    order: 2;
+}
+
+.projects .photo {
+    position: relative;
+    height: 470px;
+    overflow: hidden;
+    margin: 0;
+}
+
+.projects .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s;
+}
+
+.projects .photo:hover img {
+    transform: scale(1.05);
+}
+
+.projects .photo::after {
+    content: '';
+    position: absolute;
+    inset: 55% 0 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, .75));
+}
+
+.projects .photo p {
+    position: absolute;
+    z-index: 1;
+    bottom: 24px;
+    left: 24px;
+    color: #fff;
+    font: 600 20px var(--font-serif);
+}
+
+.projects .photo small {
+    display: block;
+    margin-top: 7px;
+    color: #ddd;
+    font: 400 12px var(--font-sans);
+}
+
+.projects .desc {
+    margin: 0;
+    padding: 0 50px;
+}
+
+.projects .desc h3 {
+    margin-bottom: 20px;
+    font: 600 30px/1.5 var(--font-serif);
+    word-break: keep-all;
+}
+
+.projects .desc p {
+    margin-bottom: 30px;
+    color: #555;
+    font: 400 16px/1.85 var(--font-sans);
+    word-break: keep-all;
+}
+
+/* Button.css를 만들지 않고 섹션 안에서만 버튼 디자인 적용 */
+.projects .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 30px;
+    border: 1px solid #222;
+    border-radius: 50px;
+    color: #111;
+    font: 500 14px var(--font-sans);
+    transition: background .3s, color .3s;
+}
+
+.projects .btn:hover {
+    background: #111;
+    color: #fff;
+}
+
+@media (max-width: 767px) {
+    .projects .section-title {
+        display: block;
+    }
+
+    .projects .section-title__link {
+        margin-top: 20px;
+    }
+
+    .projects .row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .projects .row+.row {
+        margin-top: 60px;
+    }
+
+    .projects .row.reverse .photo {
+        order: 0;
+    }
+
+    .projects .photo {
+        height: 290px;
+    }
+
+    .projects .desc {
+        padding: 28px 0 10px;
+    }
+
+    .projects .desc h3 {
+        font-size: 24px;
+    }
+}
+
+.projects .row.reverse {
+    margin-top: 0;
+}
