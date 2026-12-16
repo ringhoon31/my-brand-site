@@ -57,7 +57,7 @@
   },
   "news": {
     "title": "Newsroom",
-    "link": "View all",
+    "link": "View all→",
     "types": { "press": "Press Release", "video": "Videos", "magazine": "Magazine" }
   },
   "footer": {
