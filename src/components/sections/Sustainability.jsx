@@ -1,47 +1,39 @@
 import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import SectionTitle from '../common/SectionTitle'
+import useLoopSlider from '../../hooks/useLoopSlider'
 import './Sustainability.css'
 
+// 라이카 테마의 이미지·디자인은 유지합니다.
 const slides = [
   { img: '/images/leica/sustainability-01.webp' },
   { img: '/images/leica/sustainability-02.webp' },
   { img: '/images/leica/sustainability-03.webp' },
   { img: '/images/leica/sustainability-04.webp' },
   { img: '/images/leica/sustainability-05.webp' },
-  { img: '/images/leica/sustainability-06.webp' },
+  { img: '/images/leica/sustainability-06.webp' }
 ]
 
 const track = [...slides, ...slides]
 const SLIDE_W = 675
 const DELAY = 4000
 
-const getOffset = (index, current) => {
-  const n = track.length
-  let offset = (index - current + n) % n
-  if (offset > n / 2) offset -= n
-  return offset
-}
-
 const Sustainability = () => {
+  // 1-study 원본과 동일: 시작 인덱스는 0, 자동 이동은 goPrev.
+  const { current, setCurrent, goNext, goPrev, getOffset } = useLoopSlider(track.length)
+  const [isPlaying, setIsPlaying] = useState(true)
   const { t } = useTranslation()
   const titles = t('sustain.items', { returnObjects: true })
-  const [current, setCurrent] = useState(1)
-  const [isPlaying, setIsPlaying] = useState(true)
-
-  const goNext = () => setCurrent(prev => (prev + 1) % track.length)
-  const goPrev = () => setCurrent(prev => (prev - 1 + track.length) % track.length)
 
   const goTo = (index) => {
     const other = index + slides.length
-    const near = Math.abs(getOffset(index, current)) <= Math.abs(getOffset(other, current))
-      ? index : other
+    const near = Math.abs(getOffset(index)) <= Math.abs(getOffset(other)) ? index : other
     setCurrent(near)
   }
 
   useEffect(() => {
     if (!isPlaying) return
-    const timer = setInterval(goNext, DELAY)
+    const timer = setInterval(goPrev, DELAY)
     return () => clearInterval(timer)
   }, [isPlaying, current])
 
@@ -49,14 +41,12 @@ const Sustainability = () => {
     <section className="section sustain" id="sustain">
       <div className="inner">
         <SectionTitle eyebrow="SUSTAINABILITY" title={t('sustain.title')} />
-
         <div className="slider">
           <ul className="slides">
             {track.map((slide, index) => {
-              const offset = getOffset(index, current)
+              const offset = getOffset(index)
               const isCenter = offset === 0
               const title = titles[index % slides.length]
-
               return (
                 <li
                   key={index}
@@ -75,12 +65,8 @@ const Sustainability = () => {
               )
             })}
           </ul>
-
-          <button type="button" className="nav prev" onClick={goPrev}
-            aria-label={t('common.prev')}>←</button>
-          <button type="button" className="nav next" onClick={goNext}
-            aria-label={t('common.next')}>→</button>
-
+          <button type="button" className="nav prev" onClick={goPrev} aria-label={t('common.prev')}>←</button>
+          <button type="button" className="nav next" onClick={goNext} aria-label={t('common.next')}>→</button>
           <div className="pagenation">
             {slides.map((_, index) => (
               <button

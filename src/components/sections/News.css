@@ -1,0 +1,94 @@
+/* 1-study의 뉴스 카드 배치를 유지하고 버튼에 기본 스타일을 보완합니다. */
+.news {
+  overflow: hidden;
+  background-color: #fff;
+  /* 배경색을 흰색으로 지정 */
+}
+
+.news .btn {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.news .viewport {
+  position: relative;
+  overflow: hidden;
+  margin-right: calc((100% - 100vw) / 2);
+}
+
+.news .cards {
+  display: flex;
+  gap: 18px;
+  width: calc(min(100vw, var(--inner)) - 40px);
+}
+
+.news .cards li {
+  position: relative;
+  flex: 0 0 calc((100% - 18px * 4) / 5);
+  aspect-ratio: 240 / 268;
+  overflow: hidden;
+  transition: transform .5s;
+}
+
+.news .cards li img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.news .cards li .overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0000009a;
+  color: #fff;
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+.news .cards li:hover .overlay {
+  opacity: 1;
+}
+
+/* Leica 테마의 간결한 슬라이드 컨트롤 */
+.news .arrows {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding-right: 24px;
+}
+
+.news .arrows button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0 0 5px;
+  border: 1px solid #242424;
+  border-radius: 0;
+  background: #242424;
+  color: #fff;
+  font-size: 29px;
+  font-weight: 300;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+}
+
+.news .arrows button:hover {
+  background: #e30613;
+  border-color: #e30613;
+  color: #fff;
+}
+
+.news .arrows button:focus-visible {
+  outline: 2px solid #e30613;
+  outline-offset: 3px;
+}

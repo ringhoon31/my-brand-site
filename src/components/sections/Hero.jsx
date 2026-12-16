@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import useLoopSlider from '../../hooks/useLoopSlider'
 import './Hero.css'
+
 const images = [
   '/images/leica/hero-exhibition-01.webp',
   '/images/leica/hero-exhibition-02.png',
@@ -11,27 +13,22 @@ const DELAY = 5000
 const Hero = () => {
   const { t } = useTranslation()
   const slides = t('hero.slides', { returnObjects: true })
-  const [current, setCurrent] = useState(0)
+  const { current, goNext, goPrev } = useLoopSlider(slides.length)
   const [isPlaying, setIsPlaying] = useState(true)
-
-  const goNext = () => setCurrent((prev) => (prev + 1) % slides.length)
-  const goPrev = () => setCurrent((prev) => ((prev - 1 + slides.length)) % slides.length)
-
 
   useEffect(() => {
     if (!isPlaying) return
-
     const timer = setInterval(goNext, DELAY)
-
     return () => clearInterval(timer)
   }, [isPlaying, current])
 
   const slide = slides[current]
-  return (
-    <section className='hero'>
-      {images.map((img, index) => (
 
-        <div key={img}
+  return (
+    <section className="hero">
+      {images.map((img, index) => (
+        <div
+          key={img}
           className={index === current ? 'bg active' : 'bg'}
           style={{ backgroundImage: `url(${img})` }}
         />
@@ -50,25 +47,14 @@ const Hero = () => {
           <span className="hero-exhibition-title">
             EXHIBITION {String(current + 1).padStart(2, '0')}
           </span>
-
-          <span className="hero-exhibition-desc">
-            {slide.sideCaption}
-          </span>
+          <span className="hero-exhibition-desc">{slide.sideCaption}</span>
         </div>
-
         <div className="controls">
-
-          {/* 슬라이드 번호 + 진행바 */}
           <div className="progress">
             <p className="count">
-              <strong>
-                {String(current + 1).padStart(2, '0')}
-              </strong>
-              <span>
-                / {String(slides.length).padStart(2, '0')}
-              </span>
+              <strong>{String(current + 1).padStart(2, '0')}</strong>
+              <span>/ {String(slides.length).padStart(2, '0')}</span>
             </p>
-
             <div className="bar">
               <span
                 key={current}
@@ -77,27 +63,9 @@ const Hero = () => {
               />
             </div>
           </div>
-
-          {/* 이전 / 다음 / 일시정지 */}
           <div className="buttons">
-            <button
-              type="button"
-              onClick={goPrev}
-              aria-label={t('common.prev')}
-              className="prev"
-            >
-              ‹
-            </button>
-
-            <button
-              type="button"
-              onClick={goNext}
-              aria-label={t('common.next')}
-              className="next"
-            >
-              ›
-            </button>
-
+            <button type="button" onClick={goPrev} aria-label={t('common.prev')} className="prev">‹</button>
+            <button type="button" onClick={goNext} aria-label={t('common.next')} className="next">›</button>
             <button
               type="button"
               onClick={() => setIsPlaying(!isPlaying)}
@@ -107,11 +75,8 @@ const Hero = () => {
               {isPlaying ? 'Ⅱ' : '▶'}
             </button>
           </div>
-
           <div className="scroll">SCROLL ↓</div>
-
         </div>
-
       </div>
     </section>
   )
