@@ -151,22 +151,22 @@
   "footer": {
     "menus": [
       "About",
-      "Business",
+      "Exhibitions",
       "History",
       "Sustainability",
-      "Projects",
-      "Newsroom",
+      "Programs",
+      "Gallery News",
       "Contact"
     ],
     "familySites": [
-      "HANGYEOL Materials",
-      "HANGYEOL Mobility",
-      "HANGYEOL Energy",
-      "HANGYEOL Digital"
+      "Leica Camera",
+      "Leica Akademie",
+      "Leica Gallery",
+      "Leica Store"
     ],
-    "address": "12F HANGYEOL Tower, 00 Sejong-daero, Jung-gu, Seoul · CEO Kim Hangyeol · Business Reg. No. 000-00-00000",
+    "address": "LEICA GALLERY · A space for photography and perspectives",
     "privacy": "Privacy Policy",
     "terms": "Terms of Use",
-    "copy": "© 2026 HANGYEOL. All rights reserved. (Fictional company for class)"
+    "copy": "© 2026 LEICA GALLERY. (Class project)"
   }
 }
