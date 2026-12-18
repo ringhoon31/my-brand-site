@@ -24,7 +24,7 @@ const News = () => {
   return (
     <section className="section news" id="news">
       <div className="inner">
-        <SectionTitle eyebrow="PR CENTER" title={t('news.title')} linkText={t('news.link')} linkClass="sm" />
+        <SectionTitle eyebrow="STORIES" title={t('news.title')} linkText={t('news.link')} linkClass="sm" />
         <div className="viewport">
           <ul className="cards">
             {track.map((item, index) => {

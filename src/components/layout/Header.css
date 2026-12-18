@@ -64,75 +64,85 @@
   height: 78px;
 }
 
-
-
-
-
-/* 언어 선택 드롭다운 */
-
-/* ===== 언어 선택 드롭다운 ===== */
-
+/* 언어 선택: 기본 스타일은 유지하되 메뉴 항목 간격만 조절 가능하도록 변경 */
 .header .lang {
   position: relative;
   display: flex;
   align-items: center;
 }
 
-/* 둥근 검정색 선택창 */
-.header .lang select {
-  appearance: none;
-
+.header .lang-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   width: 110px;
   height: 38px;
-  padding: 0 36px 0 15px;
-
+  padding: 0 15px;
   border: 1px solid #555;
   border-radius: 30px;
   background: #111;
   color: #fff;
-
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 500;
-
+  font: 500 12px var(--font-sans);
   cursor: pointer;
-  outline: none;
   transition: border-color .3s;
 }
 
-/* 오른쪽 아래 화살표 */
-.header .lang::after {
-  content: "";
-  position: absolute;
+.header .lang-trigger:hover,
+.header .lang-trigger:focus-visible {
+  border-color: #999;
+  outline-offset: 3px;
+}
 
-  right: 16px;
-  top: 50%;
-
+.header .lang-arrow {
   width: 7px;
   height: 7px;
-
   border-right: 1.5px solid #fff;
   border-bottom: 1.5px solid #fff;
-
-  transform: translateY(-70%) rotate(45deg);
-  pointer-events: none;
+  transform: translateY(-2px) rotate(45deg);
 }
 
-
-/* 호버 및 클릭 시 회색 테두리 한 줄 */
-.header .lang select:hover,
-.header .lang select:focus,
-.header .lang select:focus-visible {
-  border: 1px solid #999;
-  outline: none;
-  box-shadow: none;
-}
-
-
-/* 펼쳐진 목록의 기본 색상 */
-.header .lang option {
+.header .lang-options {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  width: 110px;
+  padding: 6px 0;
   background: #303030;
+  border: 1px solid #555;
+  border-radius: 12px;
+  /* 기존 4px에서 변경 */
+  overflow: hidden;
+  /* 내부 선택 배경도 둥근 모서리에 맞춤 */
+  z-index: 20;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
+}
+
+.header .lang-options button {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  /* KOR / ENG / JPN 사이 간격 */
+  border: none;
+  background: transparent;
   color: #fff;
-  font-family: var(--font-sans);
+  text-align: left;
+  font: 500 13px var(--font-sans);
+}
+
+.header .lang-options button:hover,
+.header .lang-options button:focus-visible {
+  background: #484848;
+}
+
+.header .lang-options button.selected {
+  background: #484848;
+  color: #fff;
+}
+
+/* 선택한 언어 오른쪽에 체크 표시 */
+.header .lang-options button.selected::after {
+  content: '✓';
+  float: right;
+  color: #fff;
   font-size: 13px;
 }

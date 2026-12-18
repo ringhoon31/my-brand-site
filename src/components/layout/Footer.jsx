@@ -4,7 +4,7 @@ import Logo from '../common/Logo'
 import { useTranslation } from 'react-i18next'
 
 // 1-study Footer와 동일한 메뉴 순서 (연혁은 독립 섹션이 없어 소개로 연결)
-const menuIds = ['about', 'business', 'about', 'sustain', 'projects', 'news', 'contact']
+const menuIds = ['about', 'exhibitions', 'about', 'sustain', 'projects', 'news', 'contact']
 
 const Footer = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -71,8 +71,15 @@ const Footer = () => {
         </div>
         <p className="copy">{t('footer.copy')}</p>
       </div>
-      <a href="#top" onClick={scrollToTop} className={showTop ? 'top-btn show' : 'top-btn'}>
-        TOP
+      <a
+        href="#top"
+        onClick={scrollToTop}
+        className={showTop ? 'top-btn show' : 'top-btn'}
+        aria-label="맨 위로 이동"
+        tabIndex={showTop ? 0 : -1}
+      >
+        <span className="top-btn-arrow" aria-hidden="true">↑</span>
+        <span className="top-btn-label" aria-hidden="true">TOP</span>
       </a>
     </footer>
   )

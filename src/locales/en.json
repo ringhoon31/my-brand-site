@@ -115,37 +115,38 @@
     "goTo": "Go to slide {{num}}"
   },
   "projects": {
-    "title": "Key Projects",
-    "link": "View key projects",
-    "button": "Learn more →",
+    "title": "Exhibition Programs",
+    "link": "Explore Programs →",
+    "button": "Learn More →",
     "items": [
       {
-        "name": "North America Plant 2",
-        "meta": "Overseas · 2026",
-        "title": "Faster, closer to our customers",
-        "desc": "Our second production base for the North American market. Local production cut lead times in half."
+        "name": "Black-and-White Photographs in the Air",
+        "meta": "Special Exhibition",
+        "title": "Look, and Remember",
+        "desc": "A moment encountered in the gallery becomes a lasting record. Walk among the photographs and listen to the stories each image has to tell."
       },
       {
-        "name": "Smart Factory Transition",
-        "meta": "Korea · 2025",
-        "title": "A factory run on data",
-        "desc": "Real-time monitoring on every line at Changwon Plant 1 cut the defect rate by 30%."
+        "name": "Scenes of the City",
+        "meta": "Collection",
+        "title": "Everyday Life Becomes a Story",
+        "desc": "Street expressions, passing gestures, and cityscapes come together to tell the story of everyday life."
       }
     ]
   },
   "recruit": {
-    "title": "We're looking for people and partners to grow with",
-    "desc": "Find job openings and business inquiries right below.",
-    "careers": "Careers →",
-    "contact": "Business Inquiry →"
+    "title": "Seeking Artists and Partners to Share Photography",
+    "desc": "Explore exhibition proposals and collaboration inquiries below.",
+    "careers": "Propose an Exhibition →",
+    "contact": "Collaboration Inquiry →"
   },
   "news": {
-    "title": "Newsroom",
-    "link": "View all",
+    "title": "Gallery News",
+    "link": "View All News →",
     "types": {
-      "press": "Press Release",
+      "press": "Exhibition News",
       "video": "Videos",
-      "magazine": "Magazine"
+      "magazine": "Magazine",
+      "news": "Gallery News"
     }
   },
   "footer": {
