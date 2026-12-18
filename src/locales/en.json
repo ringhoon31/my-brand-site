@@ -123,13 +123,19 @@
         "name": "Black-and-White Photographs in the Air",
         "meta": "Special Exhibition",
         "title": "Look, and Remember",
-        "desc": "A moment encountered in the gallery becomes a lasting record. Walk among the photographs and listen to the stories each image has to tell."
+        "desc": [
+          "A moment encountered in the gallery becomes a lasting record.",
+          "Walk among the photographs and listen to the stories each image has to tell."
+        ]
       },
       {
         "name": "Scenes of the City",
         "meta": "Collection",
         "title": "Everyday Life Becomes a Story",
-        "desc": "Street expressions, passing gestures, and cityscapes come together to tell the story of everyday life."
+        "desc": [
+          "Street expressions, passing gestures, and cityscapes",
+          "come together to tell the story of everyday life."
+        ]
       }
     ]
   },

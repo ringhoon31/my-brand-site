@@ -2,9 +2,10 @@ import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import SectionTitle from '../common/SectionTitle'
 import useLoopSlider from '../../hooks/useLoopSlider'
+import useInView from '../../hooks/useInView'
 import './Sustainability.css'
 
-// 라이카 테마의 이미지·디자인은 유지합니다.
+// 기존 라이카 사진 6장 및 슬라이더 디자인 유지
 const slides = [
   { img: '/images/leica/sustainability-01.webp' },
   { img: '/images/leica/sustainability-02.webp' },
@@ -19,11 +20,11 @@ const SLIDE_W = 675
 const DELAY = 4000
 
 const Sustainability = () => {
-  // 1-study 원본과 동일: 시작 인덱스는 0, 자동 이동은 goPrev.
   const { current, setCurrent, goNext, goPrev, getOffset } = useLoopSlider(track.length)
   const [isPlaying, setIsPlaying] = useState(true)
   const { t } = useTranslation()
   const titles = t('sustain.items', { returnObjects: true })
+  const [sliderRef, inView] = useInView(0.4)
 
   const goTo = (index) => {
     const other = index + slides.length
@@ -31,17 +32,19 @@ const Sustainability = () => {
     setCurrent(near)
   }
 
+  // 9번 실습: 슬라이더가 화면에 들어온 다음 자동 재생 시작
+  // 강사님 브랜치의 타이머 중복은 제거하고 하나만 유지
   useEffect(() => {
-    if (!isPlaying) return
+    if (!isPlaying || !inView) return
     const timer = setInterval(goPrev, DELAY)
     return () => clearInterval(timer)
-  }, [isPlaying, current])
+  }, [isPlaying, inView, current])
 
   return (
     <section className="section sustain" id="sustain">
       <div className="inner">
         <SectionTitle eyebrow="SUSTAINABILITY" title={t('sustain.title')} />
-        <div className="slider">
+        <div className="slider" ref={sliderRef}>
           <ul className="slides">
             {track.map((slide, index) => {
               const offset = getOffset(index)

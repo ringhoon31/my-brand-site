@@ -15,6 +15,7 @@ const projectImage = [
 function ProjectRow({ item, image, reverse, buttonText }) {
   const [ref, inView] = useInView(0.15)
   const rowClass = ['row', reverse && 'reverse', inView && 'in-view'].filter(Boolean).join(' ')
+  const descList = Array.isArray(item.desc) ? item.desc : [item.desc]
 
   return (
     <div ref={ref} className={rowClass}>
@@ -24,7 +25,17 @@ function ProjectRow({ item, image, reverse, buttonText }) {
       </div>
       <div className="desc">
         <h3 className="reveal">{item.title}</h3>
-        <p className="reveal" style={{ '--delay': '0.3s' }}>{item.desc}</p>
+        <div className="desc-wrap">
+          {descList.map((line, index) => (
+            <p
+              key={index}
+              className="reveal"
+              style={{ '--delay': `${0.3 + index * 0.1}s` }}
+            >
+              {line}
+            </p>
+          ))}
+        </div>
         <div className="reveal" style={{ '--delay': '0.6s' }}>
           <Button href="#exhibitions">{buttonText}</Button>
         </div>
