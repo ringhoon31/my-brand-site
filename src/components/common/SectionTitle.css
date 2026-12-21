@@ -101,7 +101,11 @@
 }
 
 /* News: 기존 카드 위 링크 복원, About과 같은 호버 효과 */
-.news .section-title { position: relative; margin-bottom: 40px; }
+.news .section-title {
+  position: relative;
+  margin-bottom: 40px;
+}
+
 .news .section-title__link.btn {
   position: relative;
   top: auto;
@@ -118,6 +122,7 @@
   color: #111;
   transition: color .4s;
 }
+
 .news .section-title__link::before {
   content: '';
   position: absolute;
@@ -131,7 +136,13 @@
   transform: translate(-50%, -50%) scale(0);
   transition: transform .5s ease;
 }
+
 .news .section-title__link:hover,
-.news .section-title__link:focus-visible { color: #fff; }
+.news .section-title__link:focus-visible {
+  color: #fff;
+}
+
 .news .section-title__link:hover::before,
-.news .section-title__link:focus-visible::before { transform: translate(-50%, -50%) scale(1); }
+.news .section-title__link:focus-visible::before {
+  transform: translate(-50%, -50%) scale(1);
+}
