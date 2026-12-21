@@ -24,8 +24,8 @@ const News = () => {
   return (
     <section className="section news" id="news">
       <div className="inner">
-        <SectionTitle eyebrow="STORIES" title={t('news.title')} linkText={t('news.link')} linkClass="sm" />
-        <div className="viewport">
+        <SectionTitle eyebrow="STORIES" title={t('news.title')} linkText={t('news.link')} linkHref="#news-list" />
+        <div className="viewport" id="news-list">
           <ul className="cards">
             {track.map((item, index) => {
               const offset = getOffset(index)

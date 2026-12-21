@@ -64,7 +64,7 @@
     transform: scaleX(1);
 }
 
-/* Leica Gallery: 작고 절제된 TOP 버튼 + 자연스러운 등장 */
+/* Leica Gallery TOP: 형태는 유지하고 화살표/텍스트 간격만 변경 */
 .top-btn {
     position: fixed;
     z-index: 20;
@@ -77,7 +77,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 1px;
+    gap: 9px;
     background: #191919;
     border: 1px solid #555;
     border-radius: 12px;

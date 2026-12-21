@@ -82,23 +82,23 @@
     "items": [
       {
         "name": "Exhibition News",
-        "desc": "Discover new exhibitions and photographic perspectives."
+        "desc": "Discover new perspectives in photographic art through diverse works."
       },
       {
-        "name": "50 Years of Galleries",
-        "desc": "Reflect on a journey of photographic art since 1976."
+        "name": "50th Anniversary",
+        "desc": "Reflect on Leica's photographic culture and artistic journey since 1976."
       },
       {
-        "name": "Gallery Spaces",
-        "desc": "Explore places where photography meets people and cities."
+        "name": "Gallery Space",
+        "desc": "Experience photography in a space where light and art come together."
       },
       {
-        "name": "Collections",
-        "desc": "Discover photographs that capture diverse voices and stories."
+        "name": "Collection",
+        "desc": "Explore works shaped by color, composition and diverse perspectives."
       },
       {
-        "name": "Gallery Events",
-        "desc": "Stay connected with conversations and moments around photography."
+        "name": "Events",
+        "desc": "Share moments where people and art connect through photography."
       }
     ]
   },

@@ -95,7 +95,7 @@
 }
 
 /* Button.css를 만들지 않고 섹션 안에서만 버튼 디자인 적용 */
-.projects .btn {
+.projects .desc .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -104,12 +104,30 @@
     border-radius: 50px;
     color: #111;
     font: 500 14px var(--font-sans);
-    transition: background .3s, color .3s;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transition: color .4s;
 }
 
-.projects .btn:hover {
+.projects .desc .btn::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 50%;
+    width: 250%;
+    aspect-ratio: 1;
+    border-radius: 50%;
     background: #111;
-    color: #fff;
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform .5s ease;
+}
+.projects .desc .btn:hover,
+.projects .desc .btn:focus-visible { color: #fff; }
+.projects .desc .btn:hover::before,
+.projects .desc .btn:focus-visible::before {
+    transform: translate(-50%, -50%) scale(1);
 }
 
 @media (max-width: 767px) {

@@ -6,7 +6,8 @@
   width: 100%;
   z-index: 30;
   color: #fff;
-  background: rgba(0, 0, 0, .92);
+  background: transparent;
+  transition: background-color .4s ease;
 }
 
 .header .inner {
@@ -139,10 +140,18 @@
 
 /* 기존 9번 실습 Header 등장 모션 유지 */
 @keyframes leicaHeaderDown {
-  from { transform: translateY(-100%); }
-  to { transform: translateY(0); }
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
 }
-.header { animation: leicaHeaderDown .8s ease-in-out both; }
+
+.header {
+  animation: leicaHeaderDown .8s ease-in-out both;
+}
 
 /* 오늘 수업: 태블릿/모바일 내비게이션 */
 .menu-btn,
@@ -151,12 +160,21 @@
 }
 
 @media (max-width: 1024px) {
-  .header .inner { height: 76px; }
-  .header.scrolled .inner { height: 66px; }
+  .header .inner {
+    height: 76px;
+  }
 
-  .header nav { display: none; }
+  .header.scrolled .inner {
+    height: 66px;
+  }
 
-  .header .lang { margin-left: auto; }
+  .header nav {
+    display: none;
+  }
+
+  .header .lang {
+    margin-left: auto;
+  }
 
   .menu-btn {
     display: flex;
@@ -186,15 +204,22 @@
     margin-left: auto;
   }
 
-  .menu-btn:hover span:last-child { width: 28px; }
+  .menu-btn:hover span:last-child {
+    width: 28px;
+  }
 
-  .menu-btn.open span:first-child { transform: translateY(5px) rotate(45deg); }
+  .menu-btn.open span:first-child {
+    transform: translateY(5px) rotate(45deg);
+  }
+
   .menu-btn.open span:last-child {
     width: 28px;
     transform: translateY(-5px) rotate(-45deg);
   }
 
-  html.menu-open { overflow: hidden; }
+  html.menu-open {
+    overflow: hidden;
+  }
 
   .m-menu {
     position: fixed;
@@ -218,7 +243,7 @@
   }
 
   .m-gnb li {
-    border-bottom: 1px solid rgba(255,255,255,.15);
+    border-bottom: 1px solid rgba(255, 255, 255, .15);
     opacity: 0;
     transform: translateY(20px);
     transition: opacity .4s, transform .4s;
@@ -241,33 +266,73 @@
   }
 
   .m-gnb a:hover,
-  .m-gnb a:focus-visible { color: #e30613; }
+  .m-gnb a:focus-visible {
+    color: #e30613;
+  }
 
   .m-bottom {
     margin-top: auto;
     padding-top: 30px;
   }
 
-  .m-bottom small { color: #888; font-size: 12px; }
+  .m-bottom small {
+    color: #888;
+    font-size: 12px;
+  }
 
   /* 전체 메뉴가 열린 상태에서도 라이카의 검정 헤더 유지 */
-  .menu-open .top-btn { z-index: 8; }
+  .menu-open .top-btn {
+    z-index: 8;
+  }
 }
 
 @media (max-width: 767px) {
-  .header .inner { height: 70px; }
-  .header.scrolled .inner { height: 60px; }
-  .header .logo-title { font-size: clamp(14px, 4.4vw, 19px); }
-  .header .logo-subtitle { font-size: 8px; letter-spacing: .5px; }
-  .header .lang-trigger { width: 90px; padding: 0 12px; }
-  .header .lang-options { width: 90px; }
-  .menu-btn { margin-left: 12px; }
-  .m-menu { padding-top: 92px; }
+  .header .inner {
+    height: 70px;
+  }
+
+  .header.scrolled .inner {
+    height: 60px;
+  }
+
+  .header .logo-title {
+    font-size: clamp(14px, 4.4vw, 19px);
+  }
+
+  .header .logo-subtitle {
+    font-size: 8px;
+    letter-spacing: .5px;
+  }
+
+  .header .lang-trigger {
+    width: 90px;
+    padding: 0 12px;
+  }
+
+  .header .lang-options {
+    width: 90px;
+  }
+
+  .menu-btn {
+    margin-left: 12px;
+  }
+
+  .m-menu {
+    padding-top: 92px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .header { animation: none; }
+  .header {
+    animation: none;
+  }
+
   .menu-btn span,
   .m-menu,
-  .m-gnb li { transition: none; }
+  .m-gnb li {
+    transition: none;
+  }
+}
+html.menu-open .header {
+  background: #111;
 }

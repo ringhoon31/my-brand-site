@@ -5,7 +5,7 @@ import useInView from '../../hooks/useInView'
 import './About.css'
 
 // Reuse the study branch's count-up, with cleanup and reduced-motion support.
-const CountUp = ({ end, active, delay = 0, animate = true }) => {
+const CountUp = ({ end, active, delay = 0, animate = true, group = true }) => {
   const [value, setValue] = useState(animate ? 0 : end)
 
   useEffect(() => {
@@ -37,7 +37,7 @@ const CountUp = ({ end, active, delay = 0, animate = true }) => {
     }
   }, [active, animate, delay, end])
 
-  return <strong>{value.toLocaleString()}</strong>
+  return <strong>{group ? value.toLocaleString() : value}</strong>
 }
 
 const About = () => {
@@ -74,7 +74,7 @@ const About = () => {
                   end={item.num}
                   active={inView}
                   delay={index * 130}
-                  animate={index !== 0}
+                  group={index !== 0}
                 />
                 {item.unit && <span className="about__stat-unit">{item.unit}</span>}
               </div>
