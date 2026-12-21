@@ -1,10 +1,10 @@
-/* 기존 라이카 헤더 스타일 유지 */
+/* 기존 라이카 헤더 디자인 유지 */
 .header {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 10;
+  z-index: 30;
   color: #fff;
   background: rgba(0, 0, 0, .92);
 }
@@ -32,7 +32,6 @@
   transition: color .3s;
 }
 
-/* 1-study 수업에서 익힌 ::after 흰색 바 */
 .header .gnb a::after {
   content: '';
   position: absolute;
@@ -55,7 +54,6 @@
   color: #e30613;
 }
 
-/* 스크롤 시 헤더 높이만 축소: 검은색과 로고는 그대로 */
 .header.scrolled {
   background: rgba(0, 0, 0, .97);
 }
@@ -64,7 +62,7 @@
   height: 78px;
 }
 
-/* 언어 선택: 기본 스타일은 유지하되 메뉴 항목 간격만 조절 가능하도록 변경 */
+/* 라이카 언어 드롭다운 디자인 그대로 유지 */
 .header .lang {
   position: relative;
   display: flex;
@@ -111,14 +109,14 @@
   border: 1px solid #555;
   border-radius: 12px;
   overflow: hidden;
-  z-index: 20;
-  box-shadow: 0 8px 20px rgba(0,0,0,.25);
+  z-index: 40;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
 }
 
 .header .lang-options button {
   display: block;
   width: 100%;
-  padding: 12px 14px; /* KOR / ENG / JPN 사이 간격 */
+  padding: 12px 14px;
   border: none;
   background: transparent;
   color: #fff;
@@ -127,30 +125,149 @@
 }
 
 .header .lang-options button:hover,
-.header .lang-options button:focus-visible {
-  background: #484848;
-}
-
+.header .lang-options button:focus-visible,
 .header .lang-options button.selected {
   background: #484848;
-  color: #fff;
 }
 
-/* 9-scroll-inview: 최초 로딩 시 Header가 위에서 부드럽게 등장 */
+.header .lang-options button.selected::after {
+  content: '✓';
+  float: right;
+  color: #fff;
+  font-size: 13px;
+}
+
+/* 기존 9번 실습 Header 등장 모션 유지 */
 @keyframes leicaHeaderDown {
   from { transform: translateY(-100%); }
   to { transform: translateY(0); }
 }
 .header { animation: leicaHeaderDown .8s ease-in-out both; }
 
-@media (prefers-reduced-motion: reduce) {
-  .header { animation: none; }
+/* 오늘 수업: 태블릿/모바일 내비게이션 */
+.menu-btn,
+.m-menu {
+  display: none;
 }
 
-/* 선택 언어 표시: 다크 모노톤 + 체크 아이콘 */
-.header .lang-options button.selected::after {
-  content: '✓';
-  float: right;
-  color: #fff;
-  font-size: 13px;
+@media (max-width: 1024px) {
+  .header .inner { height: 76px; }
+  .header.scrolled .inner { height: 66px; }
+
+  .header nav { display: none; }
+
+  .header .lang { margin-left: auto; }
+
+  .menu-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    width: 28px;
+    height: 28px;
+    margin-left: 24px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .menu-btn span {
+    display: block;
+    width: 28px;
+    height: 2px;
+    background: currentColor;
+    transition: transform .4s ease, width .4s ease;
+  }
+
+  .menu-btn span:last-child {
+    width: 18px;
+    margin-left: auto;
+  }
+
+  .menu-btn:hover span:last-child { width: 28px; }
+
+  .menu-btn.open span:first-child { transform: translateY(5px) rotate(45deg); }
+  .menu-btn.open span:last-child {
+    width: 28px;
+    transform: translateY(-5px) rotate(-45deg);
+  }
+
+  html.menu-open { overflow: hidden; }
+
+  .m-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    padding: 106px 20px 40px;
+    background: #111;
+    color: #fff;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .4s, visibility .4s;
+  }
+
+  .m-menu.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .m-gnb li {
+    border-bottom: 1px solid rgba(255,255,255,.15);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .4s, transform .4s;
+  }
+
+  .m-menu.open .m-gnb li {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: calc(var(--i) * .06s + .15s);
+  }
+
+  .m-gnb a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+    font-size: 26px;
+    font-weight: 700;
+    transition: color .3s;
+  }
+
+  .m-gnb a:hover,
+  .m-gnb a:focus-visible { color: #e30613; }
+
+  .m-bottom {
+    margin-top: auto;
+    padding-top: 30px;
+  }
+
+  .m-bottom small { color: #888; font-size: 12px; }
+
+  /* 전체 메뉴가 열린 상태에서도 라이카의 검정 헤더 유지 */
+  .menu-open .top-btn { z-index: 8; }
+}
+
+@media (max-width: 767px) {
+  .header .inner { height: 70px; }
+  .header.scrolled .inner { height: 60px; }
+  .header .logo-title { font-size: clamp(14px, 4.4vw, 19px); }
+  .header .logo-subtitle { font-size: 8px; letter-spacing: .5px; }
+  .header .lang-trigger { width: 90px; padding: 0 12px; }
+  .header .lang-options { width: 90px; }
+  .menu-btn { margin-left: 12px; }
+  .m-menu { padding-top: 92px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header { animation: none; }
+  .menu-btn span,
+  .m-menu,
+  .m-gnb li { transition: none; }
 }
