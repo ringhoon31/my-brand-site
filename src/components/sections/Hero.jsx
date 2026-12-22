@@ -75,7 +75,7 @@ const Hero = () => {
               {isPlaying ? 'Ⅱ' : '▶'}
             </button>
           </div>
-          <div className="scroll">SCROLL ↓</div>
+          <div className="scroll">SCROLL <span>↓</span></div>
         </div>
       </div>
     </section>

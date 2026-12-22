@@ -239,15 +239,99 @@
     color: rgba(255, 255, 255, 0.65);
 }
 
+.hero .scroll {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+@keyframes scroll-up {
+    from {
+        transform: translateY(5px);
+    }
+
+    to {
+        transform: translateY(-5px);
+    }
+}
+
+.hero .scroll span {
+    display: block;
+    animation: scroll-up 1s alternate infinite linear;
+}
+
+/* 태블릿 */
 @media (max-width: 1024px) {
+    .hero {
+        height: 720px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+        margin: 19px 0 29px;
+    }
+
+    .hero .text > p:last-child {
+        font-size: 17px;
+    }
+
+    .hero .controls {
+        bottom: 40px;
+        gap: 20px;
+    }
+
+    .hero .progress {
+        width: 180px;
+    }
+
+    .hero .buttons {
+        gap: 10px;
+    }
+
+    .hero .scroll,
     .hero .hero-exhibition {
         display: none;
     }
 }
 
-/* ===== 태블릿·모바일은 추후 작업 ===== */
-@media (max-width: 1024px) {
-    .hero .hero-exhibition {
+/* 모바일 */
+@media (max-width: 767px) {
+    .hero {
+        height: 640px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+        margin: 16px 0 24px;
+    }
+
+    .hero .text > p:last-child {
+        font-size: 15px;
+    }
+
+    .hero .count strong {
+        font-size: 18px;
+    }
+
+    .hero .progress {
+        width: 120px;
+    }
+
+    .hero .buttons {
+        margin-left: auto;
+    }
+
+    .hero .buttons .prev,
+    .hero .buttons .next {
         display: none;
+    }
+
+    .hero .buttons .toggle {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        margin: 0;
+        border: none;
+        font-size: 13px;
     }
 }
