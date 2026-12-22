@@ -8,11 +8,11 @@ const DELAY = 5000
 const Hero = () => {
   const { t } = useTranslation()
   const slides = t('hero.slides', { returnObjects: true })
-  const { current, goNext, goPrev } = useLoopSlider(slides.length)
-
+  const {current,goNext,goPrev}= useLoopSlider(slides.length)
+ 
   const [isPlaying, setIsPlaying] = useState(true)
 
-
+ 
   useEffect(() => {
     if (!isPlaying) return
 
@@ -43,25 +43,25 @@ const Hero = () => {
         </div>
         <div className="controls">
           <p className="count">
-            <strong>{String(current + 1).padStart(2, 0)}</strong> /
-            <span>{String(slides.length).padStart(2, 0)}</span>
+            <strong>{String(current+1).padStart(2,0)}</strong> / 
+            <span>{String(slides.length).padStart(2,0)}</span>
           </p>
           <div className="bar">
-            <span
-              key={current}
-              className={isPlaying ? 'fill' : 'fill paused'}
-              style={{ animationDuration: `${DELAY}ms` }}
+            <span 
+            key={current}
+            className={isPlaying ? 'fill': 'fill paused'}
+            style={{animationDuration:`${DELAY}ms`}}
             />
           </div>
           <div className="buttons">
-            <button type='button'
-              onClick={() => setIsPlaying(!isPlaying)}
-              aria-label={isPlaying ? t('common.pause') : t('common.play')}
-            >{isPlaying ? '❚❚' : '▶'}</button>
+            <button type='button' 
+            onClick={()=>setIsPlaying(!isPlaying)}
+            aria-label={isPlaying ? t('common.pause'):t('common.play')}
+            >{isPlaying? '❚❚' : '▶' }</button>
             <button type='button' onClick={goPrev} aria-level={t('common.prev')}> ‹ </button>
             <button type='button' onClick={goNext} aria-level={t('common.next')}> › </button>
           </div>
-          <div className="scroll">SCROLL ↓</div>
+          <div className="scroll">SCROLL <span>↓</span></div>
         </div>
       </div>
     </section>

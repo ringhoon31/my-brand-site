@@ -41,7 +41,10 @@
     font-weight: 700;
     letter-spacing: 4px;
 }
-
+.hero p:last-of-type{
+    font-size: 20px;
+    opacity: .8;
+}
 @keyframes heroUp {
     from {
         opacity: 0;
@@ -125,4 +128,71 @@
     margin-left: auto;
     font-size: 13px;
     font-weight: 700;
+    display: flex;
+    gap: 5px;
+}
+
+@keyframes scroll-up {
+    from{
+        transform: translateY(5px);
+    }
+    to{
+        transform: translateY(-5px);
+    }
+}
+.hero .scroll span{
+    display: block;
+    animation: scroll-up 1s alternate infinite linear;
+}
+
+
+@media (max-width:1024px) {
+    .hero {
+        height: 720px;
+    }
+    .hero h1{
+        font-size: 48px;
+        margin: 19px 0 29px;
+
+    }
+    .hero p:last-of-type{
+        font-size: 17px;
+    }
+    .hero .count strong{
+        font-size: 22px;
+    }
+    .hero .controls{
+        gap: 10px;
+        bottom: 40px;
+    }
+    .hero .bar{
+        width: 200px;
+    }
+    .hero .buttons{
+        gap: 10px;
+    }
+    .hero .scroll{
+        display: none;
+    }
+}
+@media (max-width:767px) {
+    .hero .buttons button:nth-child(2),
+    .hero .buttons button:nth-child(3){
+        display: none;
+    }
+    .hero .buttons{
+        margin-left: auto;
+    }
+    .hero .count strong{
+        font-size: 18px;
+    }
+    .hero .bar{
+        width: 120px;
+        margin-left: 10px;
+    }
+    .hero .buttons button{
+        width: 32px;
+        height: 32px;
+        font-size: 11px;
+    }
 }
