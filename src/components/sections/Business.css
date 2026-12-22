@@ -112,19 +112,65 @@
 
 @media (max-width: 767px) {
     .business .cards {
-        display: block;
+        flex-direction: column;
         height: auto;
+        gap: 8px;
     }
 
-    .business .cards li,
+    .business .cards li {
+        flex: none;
+        height: 76px;
+        transition: height .5s;
+    }
+
     .business .cards li.active {
-        height: 260px;
-        margin-bottom: 10px;
+        flex: none;
+        height: 500px;
+    }
+
+    .business .cards .text {
+        left: 48px;
+        right: 40px;
+        bottom: 16px;
+    }
+
+    .business .cards h3 {
+        font-size: 16px;
+        margin: 4px 0;
+    }
+
+    .business .cards li.active .text {
+        left: 20px;
+        right: 20px;
+        bottom: 24px;
+    }
+
+    .business .cards li.active h3 {
+        font-size: 24px;
     }
 
     .business .cards .desc {
+        max-height: 0;
+        opacity: 0;
+    }
+
+    .business .cards li.active .desc {
         max-height: 100px;
         opacity: 1;
+    }
+
+    .business .cards li::before {
+        content: '+';
+        position: absolute;
+        right: 18px;
+        top: 20px;
+        color: #fff;
+        font-size: 20px;
+        z-index: 2;
+    }
+
+    .business .cards li.active::before {
+        content: '−';
     }
 }
 

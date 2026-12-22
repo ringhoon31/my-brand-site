@@ -32,6 +32,7 @@ const Business = () => {
               className={index === activeIndex ? 'active' : ''}
               onMouseEnter={() => setActiveIndex(index)}
               onFocus={() => setActiveIndex(index)}
+              onClick={() => setActiveIndex(index)}
               tabIndex={0}
               onKeyDown={(event) => {
                 if (event.key === 'Enter' || event.key === ' ') {
