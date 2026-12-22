@@ -13,7 +13,7 @@
   letter-spacing: .16em;
 }
 
-.section-title__eyebrow::before {
+.section-title__eyebrowgit {
   content: '';
   width: 3px;
   height: 18px;
