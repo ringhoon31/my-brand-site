@@ -28,10 +28,6 @@ const Footer = () => {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const scrollToTop = (e) => {
-    e.preventDefault()
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
 
   return (
     <footer className='footer'>
@@ -73,7 +69,6 @@ const Footer = () => {
       </div>
       <a
         href="#top"
-        onClick={scrollToTop}
         className={showTop ? 'top-btn show' : 'top-btn'}
         aria-label="맨 위로 이동"
         tabIndex={showTop ? 0 : -1}
