@@ -1,71 +1,179 @@
 {
-  "common": { "prev": "Previous slide", "next": "Next slide", "pause": "Pause", "play": "Play" },
+  "common": {
+    "prev": "Previous slide",
+    "next": "Next slide",
+    "pause": "Pause",
+    "play": "Play"
+  },
   "header": {
-    "menus": ["About", "Business", "Sustainability", "Projects", "Contact", "Newsroom"]
+    "menus": [
+      "About",
+      "Exhibitions",
+      "Sustainability",
+      "Programs",
+      "Contact",
+      "Gallery News"
+    ]
   },
   "hero": {
     "slides": [
-      { "eyebrow": "VISION 2030", "title": ["Building trust through technology,", "setting tomorrow's standard"], "desc": "From materials to finished products, HANGYEOL builds a solid foundation for industry." },
-      { "eyebrow": "GLOBAL NETWORK", "title": ["Across 14 countries,", "one promise of quality"], "desc": "Wherever we make it, the HANGYEOL standard stays the same." },
-      { "eyebrow": "SUSTAINABILITY", "title": ["Choosing the right path,", "building a better future"], "desc": "Putting the environment and safety first is the HANGYEOL way." }
+      {
+        "eyebrow": "PHOTOGRAPHY EXHIBITION",
+        "title": [
+          "Encounter Photography",
+          "In Its Deepest Moment"
+        ],
+        "desc": "Experience the world of photography at Leica Gallery.",
+        "sideCaption": "PHOTOGRAPHY · VISUAL STORY"
+      },
+      {
+        "eyebrow": "LIGHT & SHADOW",
+        "title": [
+          "Discovering Light",
+          "Within the Darkness"
+        ],
+        "desc": "Experience the quiet resonance of a single photograph.",
+        "sideCaption": "LIGHT · SHADOW"
+      },
+      {
+        "eyebrow": "BEYOND THE FRAME",
+        "title": [
+          "Every Step Reveals",
+          "A New Perspective"
+        ],
+        "desc": "Discover new perspectives as you explore photography.",
+        "sideCaption": "PERSPECTIVE · MOMENT"
+      }
     ]
   },
   "about": {
-    "title": "A standard in manufacturing and technology since 1998",
-    "button": "Our History →",
+    "title": "A vivid culture of images\nsince 1976",
+    "button": "Explore exhibitions →",
     "desc": [
-      "Starting with automotive parts machining, HANGYEOL has grown into materials, mobility, energy and digital businesses.",
-      "No matter how much we grow, our first principle stays the same: the promised quality, on the promised date."
+      "Leica Gallery introduces the many perspectives and stories conveyed through photography.",
+      "Exhibitions and programs bring people together through images and shared experiences."
     ],
     "stats": [
-      { "num": 28, "unit": "yrs", "label": "In business" },
-      { "num": 1200, "unit": "", "label": "Employees" },
-      { "num": 14, "unit": "", "label": "Countries" },
-      { "num": 340, "unit": "B KRW", "label": "Annual revenue" }
+      {
+        "num": 1976,
+        "unit": "",
+        "label": "The beginning of a photographic culture"
+      },
+      {
+        "num": 26,
+        "unit": "cities",
+        "label": "Gallery network"
+      },
+      {
+        "num": 150,
+        "unit": "exhibitions",
+        "label": "Art and encounters"
+      },
+      {
+        "num": 365,
+        "unit": "days",
+        "label": "Moments with photography"
+      }
     ]
   },
   "business": {
-    "title": "Our Business",
-    "link": "View key projects",
+    "title": "Gallery Exhibitions",
+    "link": "View All Exhibitions",
     "items": [
-      { "name": "Materials", "desc": "We compound our own rubber and plastic materials to set the base quality of every part." },
-      { "name": "Components", "desc": "We supply automotive sealing and anti-vibration parts to carmakers at home and abroad." },
-      { "name": "General Trading", "desc": "Our network across 14 countries reliably connects raw materials and finished goods." },
-      { "name": "Sports Fashion", "desc": "We work with global brands on footwear and apparel, from planning to production." },
-      { "name": "Chemical", "desc": "We prepare for the next industry with eco-friendly materials and fine chemicals." }
+      {
+        "name": "Exhibition News",
+        "desc": "Discover new perspectives in photographic art through diverse works."
+      },
+      {
+        "name": "50th Anniversary",
+        "desc": "Reflect on Leica's photographic culture and artistic journey since 1976."
+      },
+      {
+        "name": "Gallery Space",
+        "desc": "Experience photography in a space where light and art come together."
+      },
+      {
+        "name": "Collection",
+        "desc": "Explore works shaped by color, composition and diverse perspectives."
+      },
+      {
+        "name": "Events",
+        "desc": "Share moments where people and art connect through photography."
+      }
     ]
   },
   "sustain": {
-    "title": "The right path over the easy one: our pursuit of a better future continues",
-    "items": ["Social Contribution", "Environment", "Health & Safety", "Ethics", "Shared Growth", "Talent Development"],
+    "title": "A Sustainable Culture of Photography",
+    "items": [
+      "Conversations Through Photography",
+      "Moments with Art",
+      "Connections Through Photography",
+      "Preserving Photographic Culture",
+      "Connecting Art and People",
+      "Enduring Gallery Spaces"
+    ],
     "goTo": "Go to slide {{num}}"
   },
   "projects": {
-    "title": "Key Projects",
-    "link": "View key projects",
-    "button": "Learn more →",
+    "title": "Exhibition Programs",
+    "link": "Explore Programs →",
+    "button": "Learn More →",
     "items": [
-      { "name": "North America Plant 2", "meta": "Overseas · 2026", "title": "Faster, closer to our customers", "desc": "Our second production base for the North American market. Local production cut lead times in half." },
-      { "name": "Smart Factory Transition", "meta": "Korea · 2025", "title": "A factory run on data", "desc": "Real-time monitoring on every line at Changwon Plant 1 cut the defect rate by 30%." }
+      {
+        "name": "Black-and-White Photographs in the Air",
+        "meta": "Special Exhibition",
+        "title": "Look, and Remember",
+        "desc": [
+          "A moment encountered in the gallery becomes a lasting record.",
+          "Walk among the photographs and listen to the stories each image has to tell."
+        ]
+      },
+      {
+        "name": "Scenes of the City",
+        "meta": "Collection",
+        "title": "Everyday Life Becomes a Story",
+        "desc": [
+          "Street expressions, passing gestures, and cityscapes",
+          "come together to tell the story of everyday life."
+        ]
+      }
     ]
   },
   "recruit": {
-    "title": "We're looking for people and partners to grow with",
-    "desc": "Find job openings and business inquiries right below.",
-    "careers": "Careers →",
-    "contact": "Business Inquiry →"
+    "title": "Seeking Artists and Partners to Share Photography",
+    "desc": "Explore exhibition proposals and collaboration inquiries below.",
+    "careers": "Propose an Exhibition →",
+    "contact": "Collaboration Inquiry →"
   },
   "news": {
-    "title": "Newsroom",
-    "link": "View all",
-    "types": { "press": "Press Release", "video": "Videos", "magazine": "Magazine" }
+    "title": "Gallery News",
+    "link": "View All News →",
+    "types": {
+      "press": "Exhibition News",
+      "video": "Videos",
+      "magazine": "Magazine",
+      "news": "Gallery News"
+    }
   },
   "footer": {
-    "menus": ["About", "Business", "History", "Sustainability", "Projects", "Newsroom", "Contact"],
-    "familySites": ["HANGYEOL Materials", "HANGYEOL Mobility", "HANGYEOL Energy", "HANGYEOL Digital"],
-    "address": "12F HANGYEOL Tower, 00 Sejong-daero, Jung-gu, Seoul · CEO Kim Hangyeol · Business Reg. No. 000-00-00000",
+    "menus": [
+      "About",
+      "Exhibitions",
+      "History",
+      "Sustainability",
+      "Programs",
+      "Gallery News",
+      "Contact"
+    ],
+    "familySites": [
+      "Leica Camera",
+      "Leica Akademie",
+      "Leica Gallery",
+      "Leica Store"
+    ],
+    "address": "LEICA GALLERY · A space for photography and perspectives",
     "privacy": "Privacy Policy",
     "terms": "Terms of Use",
-    "copy": "© 2026 HANGYEOL. All rights reserved. (Fictional company for class)"
+    "copy": "© 2026 LEICA GALLERY. (Class project)"
   }
 }

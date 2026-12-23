@@ -1,0 +1,277 @@
+/* ===== PROGRAMS (기존 Projects 컴포넌트 재사용) ===== */
+.projects {
+    background: #f4f4f4;
+}
+
+.projects .section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 55px;
+}
+
+.projects .section-title__link {
+    display: inline-block;
+    flex-shrink: 0;
+    margin: 0 0 7px;
+    padding: 8px 0;
+    border-bottom: 1px solid #222;
+    font: 500 14px var(--font-sans);
+}
+
+.projects .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0;
+}
+
+.projects .row+.row {
+    margin-top: 80px;
+}
+
+.projects .row.reverse .photo {
+    order: 2;
+}
+
+.projects .photo {
+    position: relative;
+    height: 470px;
+    overflow: hidden;
+    margin: 0;
+}
+
+.projects .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s;
+}
+
+.projects .photo:hover img {
+    transform: scale(1.05);
+}
+
+.projects .photo::after {
+    content: '';
+    position: absolute;
+    inset: 55% 0 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, .75));
+}
+
+.projects .photo p {
+    position: absolute;
+    z-index: 1;
+    bottom: 24px;
+    left: 24px;
+    color: #fff;
+    font: 600 20px var(--font-serif);
+}
+
+.projects .photo small {
+    display: block;
+    margin-top: 7px;
+    color: #ddd;
+    font: 400 12px var(--font-sans);
+}
+
+.projects .desc {
+    margin: 0;
+    padding: 0 50px;
+}
+
+.projects .desc h3 {
+    margin-bottom: 20px;
+    font: 600 30px/1.5 var(--font-serif);
+    word-break: keep-all;
+}
+
+.projects .desc p {
+    margin-bottom: 30px;
+    color: #555;
+    font: 400 16px/1.85 var(--font-sans);
+    word-break: keep-all;
+}
+
+/* Button.css를 만들지 않고 섹션 안에서만 버튼 디자인 적용 */
+.projects .desc .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 30px;
+    border: 1px solid #222;
+    border-radius: 50px;
+    color: #111;
+    font: 500 14px var(--font-sans);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transition: color .4s;
+}
+
+.projects .desc .btn::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 50%;
+    width: 250%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #111;
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform .5s ease;
+}
+.projects .desc .btn:hover,
+.projects .desc .btn:focus-visible { color: #fff; }
+.projects .desc .btn:hover::before,
+.projects .desc .btn:focus-visible::before {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+@media (max-width: 767px) {
+    .projects .section-title {
+        display: block;
+    }
+
+    .projects .section-title__link {
+        margin-top: 20px;
+    }
+
+    .projects .row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .projects .row+.row {
+        margin-top: 60px;
+    }
+
+    .projects .row.reverse .photo {
+        order: 0;
+    }
+
+    .projects .photo {
+        height: 290px;
+    }
+
+    .projects .desc {
+        padding: 28px 0 10px;
+    }
+
+    .projects .desc h3 {
+        font-size: 24px;
+    }
+}
+
+.projects .row.reverse {
+    margin-top: 0;
+}
+
+/* 9-scroll-inview: Programs 영역에만 순차 등장 효과 적용 */
+.projects .row .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    transition-delay: var(--delay, 0s);
+}
+
+.projects .row .reveal.fade {
+    transform: none;
+}
+
+.projects .row.in-view .reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .projects .row .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* 실습 9: 설명 배열 줄별 등장. 기존 여백은 동일하게 유지 */
+.projects .desc-wrap { margin-bottom: 30px; }
+.projects .desc-wrap p { margin-bottom: 0; }
+
+
+/* 태블릿 */
+@media (max-width: 1024px) {
+    .projects .photo {
+        height: 320px;
+    }
+
+    .projects .desc {
+        padding: 0 30px;
+    }
+
+    .projects .desc h3 {
+        font-size: 26px;
+    }
+
+    .projects .desc p {
+        font-size: 15px;
+    }
+
+    .projects .desc-wrap {
+        margin: 24px 0;
+    }
+}
+
+/* 모바일 */
+@media (max-width: 767px) {
+    .projects .row {
+        grid-template-columns: 1fr;
+    }
+
+    .projects .row.reverse .photo {
+        order: 0;
+    }
+
+    .projects .row + .row {
+        margin-top: 48px;
+    }
+
+    .projects .photo {
+        height: auto;
+    }
+
+    .projects .photo img {
+        display: block;
+        height: auto;
+    }
+
+    .projects .photo::after {
+        display: none;
+    }
+
+    .projects .photo p {
+        position: static;
+        padding: 14px 20px;
+        background-color: #151515;
+        font-size: 17px;
+        font-weight: 600;
+    }
+
+    .projects .photo small {
+        font-size: 12px;
+        font-weight: 400;
+        opacity: .8;
+    }
+
+    .projects .desc {
+        padding: 24px 0 0;
+    }
+
+    .projects .desc h3 {
+        font-size: 24px;
+    }
+
+    .projects .desc-wrap {
+        margin: 20px 0 24px;
+    }
+}

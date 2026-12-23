@@ -1,0 +1,148 @@
+/* Shared Leica section title; scoped independently from the Hero eyebrow. */
+.section-title {
+  color: #151515;
+}
+
+.section-title__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  color: #454545;
+  font: 600 13px var(--font-sans, 'Noto Sans KR', sans-serif);
+  letter-spacing: .16em;
+}
+
+.section-title__eyebrow::before {
+    content: '';
+    width: 3px;
+    height: 18px;
+    flex: none;
+    background: #e30613;
+}
+
+.section-title__heading {
+  max-width: 860px;
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-serif, 'Noto Serif KR', serif);
+  font-size: clamp(32px, 3.2vw, 46px);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -.025em;
+  white-space: pre-line;
+  word-break: keep-all;
+}
+
+.section-title__description {
+  max-width: 760px;
+  margin-top: 22px;
+  color: #666;
+  font: 400 16px/1.85 var(--font-sans, 'Noto Sans KR', sans-serif);
+}
+
+.section-title__description p+p {
+  margin-top: 6px;
+}
+
+.section-title__link {
+  margin-top: 26px;
+}
+
+@media (max-width: 767px) {
+  .section-title__heading {
+    font-size: 30px;
+  }
+
+  .section-title__description {
+    font-size: 15px;
+  }
+}
+
+/* About 전시 보기: 중복 선언 제거, 기존 원 확장 모션 유지 */
+.about .section-title__link {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 196px;
+  padding: 17px 0;
+  margin-top: 26px;
+  border: 1px solid #111;
+  border-radius: 56px;
+  color: #111;
+  transition: color .4s;
+}
+
+.about .section-title__link::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 250%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #111;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform .5s ease;
+}
+
+.about .section-title__link:hover,
+.about .section-title__link:focus-visible {
+  color: #fff;
+}
+
+.about .section-title__link:hover::before,
+.about .section-title__link:focus-visible::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* News: 기존 카드 위 링크 복원, About과 같은 호버 효과 */
+.news .section-title {
+  position: relative;
+  margin-bottom: 40px;
+}
+
+.news .section-title__link.btn {
+  position: relative;
+  top: auto;
+  right: auto;
+  transform: none;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 30px;
+  border: 1px solid #111;
+  border-radius: 56px;
+  color: #111;
+  transition: color .4s;
+}
+
+.news .section-title__link::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 250%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #111;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform .5s ease;
+}
+
+.news .section-title__link:hover,
+.news .section-title__link:focus-visible {
+  color: #fff;
+}
+
+.news .section-title__link:hover::before,
+.news .section-title__link:focus-visible::before {
+  transform: translate(-50%, -50%) scale(1);
+}

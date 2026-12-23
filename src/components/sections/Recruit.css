@@ -1,0 +1,75 @@
+/* ===== PARTNERSHIP 배너 (기존 Recruit 컴포넌트 재사용) ===== */
+.recruit {
+  background: linear-gradient(rgba(0, 0, 0, .65), rgba(0, 0, 0, .75)),
+    url('/images/leica/partnership-cta.webp') center / cover no-repeat;
+  color: #fff;
+  text-align: center;
+  padding: 115px 0;
+}
+
+.recruit h2 {
+  margin-bottom: 20px;
+  font: 600 36px/1.5 var(--font-serif);
+  word-break: keep-all;
+}
+
+.recruit .inner p {
+  color: #ddd;
+  font: 400 16px/1.8 var(--font-sans);
+  word-break: keep-all;
+}
+
+.recruit .buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 36px;
+}
+
+.recruit .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 174px;
+  padding: 14px 25px;
+  border: 1px solid #fff;
+  border-radius: 50px;
+  font: 500 14px var(--font-sans);
+  transition: background .3s, color .3s, border-color .3s;
+}
+
+/* 1-study에서 연습한 white / line 클래스 유지 */
+.recruit .btn.white {
+  background: #fff;
+  color: #111;
+}
+
+.recruit .btn.white:hover {
+  background: #e30613;
+  border-color: #e30613;
+  color: #fff;
+}
+
+.recruit .btn.line {
+  background: transparent;
+  color: #fff;
+}
+
+.recruit .btn.line:hover {
+  background: #fff;
+  color: #111;
+}
+
+@media (max-width: 767px) {
+  .recruit {
+    padding: 80px 0;
+  }
+
+  .recruit h2 {
+    font-size: 28px;
+  }
+
+  .recruit .buttons {
+    flex-wrap: wrap;
+  }
+}

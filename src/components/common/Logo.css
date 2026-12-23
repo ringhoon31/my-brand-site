@@ -1,25 +1,60 @@
-/* 로고 (Logo 컴포넌트, 헤더·푸터 공통): 마크 22×22 = 흰 막대 + 파란 막대 */
+
+/* ===== Leica Gallery Logo ===== */
+
 .logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1;
-    color: #fff;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.logo .mark {
-    display: flex;
-    gap: 4px;
+/* 메인 로고 글자 */
+.logo-title {
+  position: relative;
+
+  font-family: Arial, sans-serif;
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
 }
 
-.logo .mark span {
-    width: 9px;
-    height: 22px;
-    background: #fff;
+/* 로고 위 빨간 점 */
+.logo-title::before {
+  content: "";
+  position: absolute;
+
+  width: 7px;
+  height: 7px;
+  background-color: #E30613;
+  border-radius: 50%;
+
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-.logo .mark span+span {
-    background: var(--point);
+/* 하단 슬로건 */
+.logo-subtitle {
+  margin-top: 8px;
+
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 1px;
+
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.2;
+}
+
+/* 데스크톱 로고 위치 여유 */
+@media (min-width: 1025px) {
+  .logo {
+    padding-top: 8px;
+  }
 }
