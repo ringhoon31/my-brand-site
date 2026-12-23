@@ -92,6 +92,10 @@
         font-size: 13px;
     }
 
+    .about .section-title__description {
+        margin-top: 32px;
+    }
+
     .about .section-title__link {
         width: 160px;
         padding: 12px 0;
@@ -117,6 +121,9 @@
     .about .section-title__link {
         margin-top: 32px;
     }
+    .about .section-title__description {
+    margin-top: 24px;
+}
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -125,4 +132,7 @@
         transform: none;
         transition: none;
     }
+    .about .section-title__description {
+    margin-top: 20px;
+}
 }

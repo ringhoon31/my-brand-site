@@ -108,6 +108,13 @@
     .business .cards li.active .desc {
         max-height: 100px;
     }
+    .business .cards li .icon::after {
+    content: "-";
+}
+
+.business .cards li.active .icon::after {
+    content: "+";
+}
 }
 
 @media (max-width: 767px) {
