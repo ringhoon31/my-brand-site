@@ -1,3 +1,4 @@
+
 .business {
     background: #f4f4f4;
 }
@@ -73,14 +74,27 @@
     opacity: 1;
 }
 
-@media (max-width: 1024px) {
+/* 카드 왼쪽 위 번호 */
+.business .cards .card-number {
+    position: absolute;
+    top: 20px;
+    left: 18px;
+    z-index: 2;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: var(--font-sans);
+}
+
+/* 작은 데스크톱 */
+@media (max-width: 1440px) {
     .business .cards {
-        height: 420px;
+        height: 480px;
     }
 
     .business .cards .text {
-        left: 12px;
-        right: 12px;
+        left: 16px;
+        right: 16px;
         bottom: 20px;
     }
 
@@ -90,12 +104,8 @@
         bottom: 28px;
     }
 
-    .business .cards .en {
-        font-size: 10px;
-    }
-
     .business .cards h3 {
-        font-size: 20px;
+        font-size: clamp(16px, 1.9vw, 24px);
         word-break: keep-all;
     }
 
@@ -104,20 +114,10 @@
         word-break: keep-all;
         font-size: 13px;
     }
-
-    .business .cards li.active .desc {
-        max-height: 100px;
-    }
-    .business .cards li .icon::after {
-    content: "-";
 }
 
-.business .cards li.active .icon::after {
-    content: "+";
-}
-}
-
-@media (max-width: 767px) {
+/* 태블릿 */
+@media (max-width: 1024px) {
     .business .cards {
         flex-direction: column;
         height: auto;
@@ -132,32 +132,49 @@
 
     .business .cards li.active {
         flex: none;
-        height: 420px;
+        height: 340px;
     }
 
     .business .cards li img {
         object-position: center;
     }
 
+    .business .cards li:not(.active)::after {
+        background: linear-gradient(
+            rgba(30, 30, 30, .55),
+            rgba(0, 0, 0, .8)
+        );
+    }
+
     .business .cards .text {
-        left: 48px;
-        right: 40px;
-        bottom: 16px;
+        left: 52px;
+        right: 56px;
+        top: 14px;
+        bottom: auto;
+        display: flex;
+        flex-direction: column;
     }
 
     .business .cards h3 {
-        font-size: 16px;
+        font-size: 18px;
         margin: 4px 0;
+        order: -1;
+    }
+
+    .business .cards .en {
+        font-size: 11px;
     }
 
     .business .cards li.active .text {
-        left: 20px;
-        right: 20px;
+        left: 24px;
+        right: 24px;
+        top: auto;
         bottom: 24px;
     }
 
     .business .cards li.active h3 {
-        font-size: 24px;
+        font-size: 26px;
+        order: 0;
     }
 
     .business .cards .desc {
@@ -185,16 +202,27 @@
     }
 }
 
+/* 모바일 */
+@media (max-width: 767px) {
+    .business .cards li.active {
+        height: 420px;
+    }
 
-/* 카드 왼쪽 위 번호 */
-.business .cards .card-number {
-    position: absolute;
-    top: 20px;
-    left: 18px;
-    z-index: 2;
+    .business .cards .text {
+        left: 48px;
+        right: 40px;
+    }
 
-    color: #fff;
-    font-size: 16px;
-    font-weight: 600;
-    font-family: var(--font-sans);
+    .business .cards h3 {
+        font-size: 16px;
+    }
+
+    .business .cards li.active .text {
+        left: 20px;
+        right: 20px;
+    }
+
+    .business .cards li.active h3 {
+        font-size: 24px;
+    }
 }
