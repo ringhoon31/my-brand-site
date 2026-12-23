@@ -13,12 +13,12 @@
   letter-spacing: .16em;
 }
 
-.section-title__eyebrowgit {
-  content: '';
-  width: 3px;
-  height: 18px;
-  flex: none;
-  background: #e30613;
+.section-title__eyebrow::before {
+    content: '';
+    width: 3px;
+    height: 18px;
+    flex: none;
+    background: #e30613;
 }
 
 .section-title__heading {

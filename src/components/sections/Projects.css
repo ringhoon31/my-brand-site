@@ -197,3 +197,81 @@
 /* 실습 9: 설명 배열 줄별 등장. 기존 여백은 동일하게 유지 */
 .projects .desc-wrap { margin-bottom: 30px; }
 .projects .desc-wrap p { margin-bottom: 0; }
+
+
+/* 태블릿 */
+@media (max-width: 1024px) {
+    .projects .photo {
+        height: 320px;
+    }
+
+    .projects .desc {
+        padding: 0 30px;
+    }
+
+    .projects .desc h3 {
+        font-size: 26px;
+    }
+
+    .projects .desc p {
+        font-size: 15px;
+    }
+
+    .projects .desc-wrap {
+        margin: 24px 0;
+    }
+}
+
+/* 모바일 */
+@media (max-width: 767px) {
+    .projects .row {
+        grid-template-columns: 1fr;
+    }
+
+    .projects .row.reverse .photo {
+        order: 0;
+    }
+
+    .projects .row + .row {
+        margin-top: 48px;
+    }
+
+    .projects .photo {
+        height: auto;
+    }
+
+    .projects .photo img {
+        display: block;
+        height: auto;
+    }
+
+    .projects .photo::after {
+        display: none;
+    }
+
+    .projects .photo p {
+        position: static;
+        padding: 14px 20px;
+        background-color: #151515;
+        font-size: 17px;
+        font-weight: 600;
+    }
+
+    .projects .photo small {
+        font-size: 12px;
+        font-weight: 400;
+        opacity: .8;
+    }
+
+    .projects .desc {
+        padding: 24px 0 0;
+    }
+
+    .projects .desc h3 {
+        font-size: 24px;
+    }
+
+    .projects .desc-wrap {
+        margin: 20px 0 24px;
+    }
+}
