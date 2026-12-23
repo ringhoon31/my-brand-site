@@ -24,7 +24,7 @@ function App() {
   return (
     <>
       <Header />
-      <main>
+      <main id="top">
         <Hero />
         <About />
         <Business />
