@@ -5,8 +5,12 @@
 }
 
 .about .desc {
-    padding: 20px;
+    padding: 50px 20px 0;
     max-width: 50%;
+}
+
+.about .section-title {
+    /* margin-bottom: 0; */
 }
 
 .about .stats {
@@ -80,27 +84,33 @@
 
     .about .desc {
         padding: 0;
-        
+
     }
-    .section-title h2{
+
+    .section-title h2 {
         margin-bottom: 32px;
     }
-    .about .stats{
-        grid-template-columns: repeat(2,1fr);
+
+    .about .stats {
+        grid-template-columns: repeat(2, 1fr);
         gap: 32px 16px;
         margin-top: 56px;
     }
+
     .about .btn {
         order: 1;
         margin-top: 32px;
     }
-    .about .stats li{
+
+    .about .stats li {
         padding-top: 16px;
     }
-    .about .stats .unit{
+
+    .about .stats .unit {
         font-size: 15px;
     }
-      .about .stats strong {
+
+    .about .stats strong {
         font-size: 36px;
     }
 }
