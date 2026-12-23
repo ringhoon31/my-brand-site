@@ -70,3 +70,54 @@
   color: #555;
   margin-bottom: 30px;
 }
+
+@media (max-width:1024px){
+    .projects .photo {
+        height: 320px;
+    }
+    .projects .desc{
+        padding: 0 40px;
+    }
+    .projects .desc h3{
+        font-size: 26px;
+    }
+    .projects .desc p{
+        font-size: 16px;
+    }
+    .projects .desc-wrap{
+        margin: 24px 0;
+    }
+}
+
+@media (max-width:767px){
+    .projects .row{
+        grid-template-columns: 1fr;
+    }
+    .projects .row.reverse .photo{
+        order: 0;
+    }
+    .projects .row.reverse{
+        margin-top: 48px;
+    }
+
+    .projects .photo{
+        height: auto;
+    }
+    .projects .desc{
+        padding: 24px 0 0;
+    }
+    .projects .photo p{
+        position: static;
+        opacity: 1;
+        transform: translateY(0);
+        padding: 14px 20px;
+        background-color: #000;
+        font-size: 17px;
+        font-weight: 700;
+    }
+    .projects .photo p small{
+        font-weight: 400;
+        opacity: .8;
+        font-size: 12px;
+    }
+}
