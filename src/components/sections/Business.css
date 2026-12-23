@@ -125,7 +125,11 @@
 
     .business .cards li.active {
         flex: none;
-        height: 500px;
+        height: 420px;
+    }
+
+    .business .cards li img {
+        object-position: center;
     }
 
     .business .cards .text {
