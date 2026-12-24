@@ -10,9 +10,9 @@ const news = [
   { type: 'magazine', img: '/images/leica/gallery-news-03.webp' },
   { type: 'video', img: '/images/leica/gallery-news-04.webp' },
   { type: 'magazine', img: '/images/leica/gallery-news-05.webp' },
-  { type: 'press', img: '/images/leica/gallery-news-06.png' },
-  { type: 'video', img: '/images/leica/gallery-news-07.png' },
-  { type: 'news', img: '/images/leica/gallery-news-08.png' },
+  { type: 'press', img: '/images/leica/gallery-news-06.webp' },
+  { type: 'video', img: '/images/leica/gallery-news-07.webp' },
+  { type: 'news', img: '/images/leica/gallery-news-08.webp' },
 ]
 const track = [...news, ...news]
 

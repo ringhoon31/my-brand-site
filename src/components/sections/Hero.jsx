@@ -6,7 +6,7 @@ import './Hero.css'
 
 const images = [
   '/images/leica/hero-exhibition-01.webp',
-  '/images/leica/hero-exhibition-02.png',
+  '/images/leica/hero-exhibition-02.webp',
   '/images/leica/hero-exhibition-03.webp'
 ]
 const DELAY = 5000
