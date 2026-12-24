@@ -1,21 +1,19 @@
-/* 1-study의 뉴스 카드 배치를 유지하고 버튼에 기본 스타일을 보완합니다. */
 .news {
   overflow: hidden;
   background-color: #fff;
-  /* 배경색을 흰색으로 지정 */
-}
-
-.news .btn {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
 }
 
 .news .viewport {
   position: relative;
   overflow: hidden;
   margin-right: calc((100% - 100vw) / 2);
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.news .viewport:active {
+  cursor: grabbing;
 }
 
 .news .cards {
@@ -54,7 +52,6 @@
   opacity: 1;
 }
 
-/* Leica 테마의 간결한 슬라이드 컨트롤 */
 .news .arrows {
   display: flex;
   justify-content: flex-end;
@@ -91,4 +88,89 @@
 .news .arrows button:focus-visible {
   outline: 2px solid #e30613;
   outline-offset: 3px;
+}
+
+.news .section-title { margin-bottom: 40px; }
+.news .section-title__link.btn {
+  padding: 13px 30px;
+  border: 1px solid #111;
+  border-radius: 56px;
+}
+.news .news-controls {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 24px;
+}
+.news .news-controls .arrows { margin-top: 0; }
+.news .progress { flex: 1; height: 2px; background: #ddd; }
+.news .progress span { display: block; height: 100%; background: #e30613; transition: width .4s; }
+
+/* 태블릿 */
+@media (max-width: 1024px) {
+  .news .cards li {
+    flex: 0 0 calc((100% - 18px * 2) / 3);
+  }
+
+  .news .arrows {
+    margin-top: 20px;
+    padding-right: 0;
+  }
+
+  .news .arrows button {
+    width: 40px;
+    height: 40px;
+    font-size: 25px;
+  }
+}
+
+/* 모바일 */
+@media (max-width: 767px) {
+  .news .viewport {
+    margin-right: 0;
+  }
+
+  .news .cards {
+    width: 100%;
+  }
+
+  .news .cards li {
+    flex: 0 0 calc((100% - 18px) / 1.6);
+    aspect-ratio: 260 / 300;
+  }
+
+  .news .cards li .overlay {
+    opacity: 1;
+    background: linear-gradient(transparent 45%, #000000b3);
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 16px;
+  }
+
+  .news .cards li .overlay h3 {
+    font-size: 16px;
+  }
+
+  .news .arrows {
+    justify-content: center;
+    margin-top: 24px;
+  }
+
+  .news .arrows button {
+    width: 36px;
+    height: 36px;
+    font-size: 22px;
+  }
+
+  .news .news-controls { flex-direction: column; gap: 20px; }
+  .news .progress { flex: none; width: 100%; order: 2; }
+  .news .section-title {
+    margin-bottom: 28px;
+  }
+
+  .news .section-title__link.btn {
+    margin-top: 20px;
+    padding: 10px 24px;
+    font-size: 14px;
+  }
 }

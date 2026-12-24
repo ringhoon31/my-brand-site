@@ -24,11 +24,23 @@ const Header = () => {
       const hero = document.querySelector('.hero')
       const line = hero ? hero.offsetHeight - 110 : 110
       setIsScrolled(window.scrollY > line)
+      const headerHeight = document.querySelector('.header')?.offsetHeight || 110
+      let active = null
+      for (const id of menuIds) {
+        const section = document.getElementById(id)
+        if (section && section.getBoundingClientRect().top <= headerHeight + 24) active = id
+      }
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) active = 'news'
+      setActiveMenu(active)
     }
 
     onScroll()
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [])
 
   useEffect(() => {
@@ -101,6 +113,7 @@ const Header = () => {
                   <a
                     href={`#${menuIds[index]}`}
                     className={activeMenu === menuIds[index] ? 'active' : ''}
+                    aria-current={activeMenu === menuIds[index] ? 'location' : undefined}
                     onClick={() => setActiveMenu(menuIds[index])}
                   >
                     {menu}
@@ -169,7 +182,7 @@ const Header = () => {
         <ul className="m-gnb">
           {menus.map((menu, index) => (
             <li key={menuIds[index]} style={{ '--i': index }}>
-              <a href={`#${menuIds[index]}`} onClick={() => closeMenu(menuIds[index])}>
+              <a href={`#${menuIds[index]}`} aria-current={activeMenu === menuIds[index] ? "location" : undefined} onClick={() => closeMenu(menuIds[index])}>
                 {menu}
                 <span className="arrow" aria-hidden="true">→</span>
               </a>

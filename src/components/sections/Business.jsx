@@ -5,10 +5,10 @@ import SectionTitle from '../common/SectionTitle'
 import './Business.css'
 
 const exhibitions = [
-  { en: 'EXHIBITION NEWS', img: '/images/leica/exhibition-01.png' },
+  { en: 'EXHIBITION NEWS', img: '/images/leica/exhibition-01.webp' },
   { en: 'ANNIVERSARY', img: '/images/leica/exhibition-02.webp' },
-  { en: 'GALLERY SPACE', img: '/images/leica/exhibition-03.jpg' },
-  { en: 'COLLECTION', img: '/images/leica/exhibition-04.jpg' },
+  { en: 'GALLERY SPACE', img: '/images/leica/exhibition-03.webp' },
+  { en: 'COLLECTION', img: '/images/leica/exhibition-04.webp' },
   { en: 'EVENTS', img: '/images/leica/exhibition-05.webp' }
 ]
 
