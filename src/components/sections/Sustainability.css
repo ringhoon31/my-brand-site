@@ -1,4 +1,3 @@
-
 /* 1-study 슬라이더를 라이카 테마에 맞게 수정 */
 .sustain {
     --slide-w: 675px;
@@ -14,6 +13,19 @@
 .sustain .slider {
     position: relative;
     height: 510px;
+}
+
+/* 슬라이더 드래그 및 터치 설정 */
+.sustain .slides {
+    position: absolute;
+    inset: 0;
+    touch-action: pan-y;
+    user-select: none;
+    cursor: grab;
+}
+
+.sustain .slides:active {
+    cursor: grabbing;
 }
 
 .sustain .slider li {

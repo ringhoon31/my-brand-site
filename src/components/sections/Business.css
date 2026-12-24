@@ -225,4 +225,10 @@
     .business .cards li.active h3 {
         font-size: 24px;
     }
+
+    .business .cards li.active::after {
+        background: linear-gradient(rgba(0, 0, 0, .45),
+                rgba(0, 0, 0, .35) 45%,
+                rgba(0, 0, 0, .75));
+    }
 }
