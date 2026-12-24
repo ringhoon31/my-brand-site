@@ -58,19 +58,21 @@ const News = () => {
                     transform: `translateX(calc(${offset - index} * (100% + 18px)))`,
                     transition: offset < -2 || offset > 7 ? 'none' : undefined
                   }}>
-                  <img src={item.img} alt={t(`news.types.${item.type}`)} draggable={false} />
+                  <img src={item.img} alt={t(`news.types.${item.type}`)} draggable={false} loading="lazy" />
                   <div className="overlay"><h3>{t(`news.types.${item.type}`)}</h3></div>
                 </li>
               )
             })}
           </ul>
         </div>
+        <div className="news-controls">
+        <div className="progress" aria-hidden="true">
+          <span style={{ width: `${progress}%` }} />
+        </div>
         <div className="arrows">
           <button type="button" className="prev" onClick={goPrev} aria-label={t('common.prev')}>‹</button>
           <button type="button" className="next" onClick={goNext} aria-label={t('common.next')}>›</button>
         </div>
-        <div className="progress" aria-hidden="true">
-          <span style={{ width: `${progress}%` }} />
         </div>
       </div>
     </section>

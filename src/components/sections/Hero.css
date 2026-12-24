@@ -289,3 +289,6 @@
         font-size: 13px;
     }
 }
+
+.hero .scroll:hover { color: #fff; }
+.hero .scroll:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
