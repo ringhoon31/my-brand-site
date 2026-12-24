@@ -1,4 +1,3 @@
-
 .business {
     background: #f4f4f4;
 }
@@ -20,7 +19,7 @@
     overflow: hidden;
     color: #fff;
     cursor: pointer;
-    transition: flex .5s;
+    transition: flex .3s ease;
 }
 
 .business .cards li.active {
@@ -28,6 +27,9 @@
 }
 
 .business .cards li img {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -66,7 +68,7 @@
     max-height: 0;
     opacity: 0;
     overflow: hidden;
-    transition: max-height .4s, opacity .4s;
+    transition: opacity .3s;
 }
 
 .business .cards li.active .desc {
@@ -140,10 +142,8 @@
     }
 
     .business .cards li:not(.active)::after {
-        background: linear-gradient(
-            rgba(30, 30, 30, .55),
-            rgba(0, 0, 0, .8)
-        );
+        background: linear-gradient(rgba(30, 30, 30, .55),
+                rgba(0, 0, 0, .8));
     }
 
     .business .cards .text {
