@@ -87,10 +87,7 @@
 
     }
 
-    .section-title h2 {
-        margin-bottom: 32px;
-    }
-
+ 
     .about .stats {
         grid-template-columns: repeat(2, 1fr);
         gap: 32px 16px;

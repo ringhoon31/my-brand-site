@@ -57,3 +57,14 @@
 }
 
 
+@media (max-width:1024px){
+  .recruit{
+    height: 420px;
+  }
+}
+
+@media (max-width:767px){
+   .recruit{
+    height: 518px;
+  }
+}
