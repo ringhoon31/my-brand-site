@@ -92,3 +92,58 @@
   outline: 2px solid #e30613;
   outline-offset: 3px;
 }
+
+
+/* 태블릿 */
+@media (max-width: 1024px) {
+    .news .cards li {
+        flex: 0 0 calc((100% - 18px * 2) / 3);
+    }
+
+    .news .arrows {
+        margin-top: 20px;
+        padding-right: 0;
+    }
+
+    .news .arrows button {
+        width: 40px;
+        height: 40px;
+        font-size: 25px;
+    }
+}
+
+/* 모바일 */
+@media (max-width: 767px) {
+    .news .viewport {
+        margin-right: 0;
+    }
+
+    .news .cards li {
+        flex: 0 0 calc((100% - 18px) / 2);
+    }
+
+    .news .cards li .overlay h3 {
+        font-size: 16px;
+    }
+
+    .news .arrows {
+        justify-content: center;
+        margin-top: 24px;
+    }
+
+    .news .arrows button {
+        width: 36px;
+        height: 36px;
+        font-size: 22px;
+    }
+
+    .news .section-title {
+        margin-bottom: 28px;
+    }
+
+    .news .section-title__link.btn {
+        margin-top: 20px;
+        padding: 10px 24px;
+        font-size: 14px;
+    }
+}
